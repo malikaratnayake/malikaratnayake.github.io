@@ -1,0 +1,54 @@
+---
+layout: page
+title: Publications
+description: "Peer-reviewed publications, accepted papers and preprints by Malika Ratnayake in computer vision, insect tracking, edge AI and precision pollination. Searchable, with links to papers, code and datasets."
+lede: "Journal, conference and workshop papers, with accepted and preprint work labelled separately from published work."
+permalink: /publications/
+scripts: ["/assets/js/publications.js"]
+---
+{%- comment -%} Order = order in _data/publications.yml (newest year first; keep entries grouped by year). {%- endcomment -%}
+{%- assign pubs = site.data.publications -%}
+{%- assign p = site.data.profile -%}
+<div class="section" style="padding-top:32px">
+  <div class="wrap">
+    <p class="muted" style="max-width:70ch">Citation counts and the complete automatic listing are on <a href="{{ p.primary_links[2].url }}" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0002-0976-7019" rel="noopener">ORCID</a>. Authors are listed as published; my name is in bold.</p>
+
+    <div class="filters" id="pub-filters" hidden>
+      <label class="visually-hidden" for="pub-search">Search publications</label>
+      <input class="filters__search" id="pub-search" type="search" placeholder="Search title, author, venue or year" autocomplete="off">
+      <div class="filters__row" role="group" aria-label="Filter by type">
+        <span class="filters__label">Type</span>
+        <button class="filter-btn" type="button" data-filter="type" data-value="all" aria-pressed="true">All</button>
+        {%- for t in site.data.site.pub_types %}
+        <button class="filter-btn" type="button" data-filter="type" data-value="{{ t[0] }}" aria-pressed="false">{{ t[1] }}</button>
+        {%- endfor %}
+      </div>
+      <div class="filters__row" role="group" aria-label="Filter by status">
+        <span class="filters__label">Status</span>
+        <button class="filter-btn" type="button" data-filter="status" data-value="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="status" data-value="published" aria-pressed="false">Published</button>
+        <button class="filter-btn" type="button" data-filter="status" data-value="accepted" aria-pressed="false">Accepted</button>
+        <button class="filter-btn" type="button" data-filter="status" data-value="preprint" aria-pressed="false">Preprint</button>
+        <button class="filter-btn" type="button" data-filter="status" data-value="under-review" aria-pressed="false">Under review</button>
+      </div>
+      <p class="filters__count" id="pub-count" role="status" aria-live="polite"></p>
+    </div>
+
+    {%- assign current_year = "" -%}
+    <div id="pub-groups">
+      {%- for pub in pubs %}
+        {%- assign y = pub.year | append: "" -%}
+        {%- if y != current_year %}
+          {%- unless forloop.first %}</ul></section>{% endunless %}
+          {%- assign current_year = y %}
+          <section class="pub-year" data-year="{{ y }}" aria-labelledby="y{{ y }}">
+          <h2 class="pub-year-head" id="y{{ y }}">{{ y }}{% if pub.status == "accepted" and pub.year > 2026 %} <span class="muted" style="font-size:.9rem;font-family:var(--sans)">(accepted)</span>{% endif %}</h2>
+          <ul class="pubs">
+        {%- endif %}
+        {%- include pub-item.html pub=pub filterable=true summary=true %}
+      {%- endfor %}
+      </ul></section>
+    </div>
+    <p class="no-results" id="pub-none" hidden>No publications match those filters.</p>
+  </div>
+</div>

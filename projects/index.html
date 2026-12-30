@@ -1,0 +1,25 @@
+---
+layout: page
+title: Projects
+heading: Projects
+description: "Research and engineering systems by Malika Ratnayake: Polytrack, AGRICAM, TRAIT, EcoMotionZip, DAIMS and MAPIS, with clear status for each."
+lede: "Systems and methods for detecting, tracking and understanding small moving subjects in the field. Each project shows whether it is published, a preprint, in field testing or ongoing."
+permalink: /projects/
+---
+{%- assign projects = site.projects | sort: "order" -%}
+<div class="section">
+  <div class="wrap">
+    <div class="filters__row" role="group" aria-label="Status key" style="margin-bottom:28px">
+      <span class="filters__label">Status key</span>
+      {% include status.html key="published" %}
+      {% include status.html key="preprint" %}
+      {% include status.html key="field-testing" %}
+      {% include status.html key="ongoing" %}
+    </div>
+    <h2 class="visually-hidden">Projects</h2>
+    <div class="grid grid--3">
+      {%- for pr in projects %}{% include project-card.html p=pr show_status=true %}{% endfor %}
+    </div>
+    <p style="margin-top:36px" class="muted">Papers, code and data are linked from each project where available. See also <a href="{{ '/publications/' | relative_url }}">all publications</a> and <a href="{{ '/software/' | relative_url }}">software &amp; data</a>.</p>
+  </div>
+</div>

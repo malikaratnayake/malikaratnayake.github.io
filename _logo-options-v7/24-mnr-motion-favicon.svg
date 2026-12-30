@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Malika Nisal Ratnayake</title>
+  <style>.i{stroke:#16181a}.c{fill:#c2410c}@media (prefers-color-scheme:dark){.i{stroke:#eceded}.c{fill:#e2653a}}</style>
+  <path class="i" d="M107 67 V29 A16 16 0 0 0 91 13 H29 A16 16 0 0 0 13 29 V91 A16 16 0 0 0 29 107 H67" fill="none" stroke-width="14"/>
+  <path class="i" d="M33 62 V33 L48.5 49.8 L64 33 V62" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="c"><circle cx="75" cy="113" r="5"/><circle cx="87.5" cy="104" r="7.5"/><circle cx="105" cy="86" r="13.5"/></g>
+</svg>

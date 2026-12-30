@@ -1,0 +1,87 @@
+# ------------------------------------------------------------------
+# DATASETS — Software & Data page. Verified via DataCite in Dec 2026.
+# tags: GitHub-style topics (lower-case, hyphenated). Home shows the first 3.
+# ------------------------------------------------------------------
+
+- name: "AGRICAM Blueberry Pollinator Monitoring Dataset"
+  doi: "https://doi.org/10.26180/35233936"
+  tags: [pollinator-monitoring, honeybee, field-robotics, blueberry, microclimate]
+  home: true
+  short_name: "AGRICAM blueberry pollinator monitoring"
+  home_meta: "2026 · 1,972 honeybee trajectories · CC BY 4.0"
+  year: 2026
+  authors: "Malika Nisal Ratnayake, Adel N. Toosi, James Cook, Romina Rader, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "Honeybee activity and flower visits recorded by the AGRICAM robot in two polytunnel rows of a commercial blueberry farm in New South Wales, 29–30 July 2025: 1,285 visits to 75 stations, 1,972 honeybee trajectories, 1,016 flower-visit events, and temperature and humidity readings."
+  publications: [agricam2026]
+
+- name: "TRAIT: Annotated Insect and Non-Insect Trajectories from Camera Traps"
+  doi: "https://doi.org/10.26180/32737458"
+  tags: [trajectory-classification, insects, camera-traps, annotated-tracks, blueberry]
+  home: true
+  short_name: "TRAIT insect and non-insect trajectories"
+  home_meta: "2026 · 28,295 annotated tracks · CC BY 4.0"
+  year: 2026
+  authors: "Malika Nisal Ratnayake, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "28,295 manually annotated 2D centroid tracks (3,644 insect, 24,651 not insect) from 153 camera-trap stations on two commercial blueberry farms, recorded at 30 fps, with the station-disjoint five-fold split used in the paper."
+  publications: [wacv2027]
+
+- name: "Australian Native Bee Detection and Tracking Dataset"
+  doi: "https://doi.org/10.26180/32315067"
+  tags: [object-detection, multi-object-tracking, native-bees, stingless-bees, hive-entrance]
+  year: 2026
+  authors: "Asaduz Zaman, Malika Nisal Ratnayake, Alan Dorin, Vanessa Kellermann"
+  licence: "CC BY 4.0"
+  summary: "Annotated video of native bees at hive and nest entrances in Victoria, Australia, recorded in 2024. Includes 3,277 annotated stingless bee (Tetragonula carbonaria) frames for detection and 16 sequences with individual bee identities for tracking."
+  publications: [hivenest-review]
+
+- name: "Insect Camera Trap Motion-Based Compression and Tracking Dataset"
+  doi: "https://doi.org/10.26180/31645966"
+  tags: [video-compression, insect-tracking, camera-traps, edge-computing, pretrained-models]
+  home: true
+  short_name: "Motion-based compression and tracking"
+  home_meta: "2026 · processed videos, tracks and models · CC BY 4.0"
+  year: 2026
+  authors: "Malika Nisal Ratnayake, Lex Gallon, Adel N. Toosi, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "Outputs needed to reproduce and extend the EcoMotionZip evaluation: processed videos with overlaid trajectories, insect and flower tracking data, configuration files, pretrained detection models, and compression and computing-cost measurements from three edge computing platforms."
+  publications: [ijcv2026]
+
+- name: "Spatial Monitoring and Insect Behavioural Analysis Dataset"
+  doi: "https://doi.org/10.26180/21533760"
+  tags: [multi-object-tracking, pollination, video, precision-agriculture, strawberry]
+  home: true
+  short_name: "Spatial monitoring and insect behaviour"
+  home_meta: "2022 · multi-station video and annotations · CC BY 4.0"
+  year: 2022
+  authors: "Malika Nisal Ratnayake, Don Chathurika Amarathunga, Asaduz Zaman, Adrian G. Dyer, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "Multi-station video and annotations for multi-species insect tracking and behavioural analysis on a commercial berry farm."
+  publications: [ijcv2023]
+
+- name: "Image Dataset of Two Morphologically Close Thrips Species: Western Flower Thrips and Plague Thrips"
+  doi: "https://doi.org/10.26180/21547650"
+  tags: [image-classification, fine-grained, microscopy, insect-pests]
+  year: 2022
+  authors: "Don Chathurika Amarathunga, Malika Nisal Ratnayake, John Grundy, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "Microscope images of two visually similar pest species for fine-grained image classification."
+  publications: [compag2022]
+
+- name: "Monitoring Insect Pollination in Strawberry and Raspberry Crop Polytunnels"
+  doi: "https://doi.org/10.26180/14531892"
+  tags: [pollination, field-survey, video-tracking, strawberry, raspberry]
+  year: 2021
+  authors: "Scarlett R. Howard, Malika Nisal Ratnayake, Adrian G. Dyer, Jair E. Garcia, Alan Dorin"
+  summary: "Insect distribution and behaviour data from pan traps, quadrat observations and video tracking on a commercial fruit farm."
+  publications: [plosone2021b]
+
+- name: "Honeybee Video Tracking Data"
+  doi: "https://doi.org/10.26180/5f4c8d5815940"
+  tags: [object-tracking, honeybee, video, pretrained-models]
+  year: 2020
+  authors: "Malika Nisal Ratnayake, Adrian G. Dyer, Alan Dorin"
+  licence: "CC BY 4.0"
+  summary: "Test videos, training data and pretrained YOLOv2 models for tracking honeybees in two wildflower ground covers."
+  publications: [plosone2021a]

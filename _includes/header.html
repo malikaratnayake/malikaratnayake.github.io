@@ -1,0 +1,18 @@
+{%- assign p = site.data.profile -%}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-label="{{ p.name }}, home" aria-current="page"{% endif %}>
+      <svg width="40" height="40" viewBox="4 4 112 112" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7"><rect x="7.5" y="7.5" width="45" height="45" rx="9"/><rect x="67.5" y="7.5" width="45" height="45" rx="9"/><rect x="7.5" y="67.5" width="45" height="45" rx="9"/></g><path d="M20.5 40V20L30 31.6 39.5 20V40M80.5 40V20L99.5 40V20M20.5 100V80H30.95A5.6 5.6 0 0 1 30.95 91.2H20.5M30 91.2 39.5 100" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><g class="brand__trail"><circle cx="66.8" cy="113" r="2.8"/><circle cx="76.5" cy="109.5" r="3.6"/><circle cx="85" cy="102.5" r="4.6"/><circle cx="91.5" cy="92" r="5.8"/><circle cx="104" cy="76" r="12"/></g></svg>
+      {{ p.name }}
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        {%- for item in site.data.site.nav %}
+        {%- assign is_here = false -%}
+        {%- if page.url contains item.match -%}{%- assign is_here = true -%}{%- endif %}
+        <li><a href="{{ item.url | relative_url }}"{% if is_here %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

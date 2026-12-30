@@ -1,0 +1,36 @@
+# ------------------------------------------------------------------
+# STUDENT PROJECTS — "Student projects" section on Home.
+# One entry per project, current first, then newest completed.
+# Entries with `placeholder: true` are not shown, and the whole section
+# is hidden until at least one real entry exists. To show an entry,
+# replace each [bracketed] value and delete its `placeholder: true` line.
+#   project  project title
+#   level    e.g. "Honours thesis", "Master's project", "Undergraduate project"
+#   period   e.g. "2026–2027" or "2026 Semester 2"
+#   status   current | completed
+#   url      optional: a project page, report, poster or repository.
+#            If set, the whole row becomes a link; leave "" for a plain row.
+# Student names are not shown (add them to the title line only if the
+# student is happy to be named).
+# ------------------------------------------------------------------
+
+- project: "[Project title]"
+  level: "[Level]"
+  period: "[Years]"
+  status: current
+  url: ""
+  placeholder: true
+
+- project: "[Project title]"
+  level: "[Level]"
+  period: "[Years]"
+  status: current
+  url: ""
+  placeholder: true
+
+- project: "[Project title]"
+  level: "[Level]"
+  period: "[Years]"
+  status: completed
+  url: ""
+  placeholder: true

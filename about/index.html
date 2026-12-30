@@ -1,0 +1,80 @@
+---
+layout: page
+title: About
+description: "About Malika Nisal Ratnayake: computer vision and applied AI researcher with an engineering background, building and field-testing perception and sensing systems at Monash University."
+permalink: /about/
+---
+{%- assign p = site.data.profile -%}
+<div class="section">
+  <div class="wrap about-grid">
+    <div class="prose">
+      <p>I’m a computer vision and applied AI researcher with a background in mechatronics engineering. I’m currently a Postdoctoral Research Fellow in the Department of Data Science and AI at Monash University, Australia, and a National Geographic Explorer.</p>
+      <p>I’m curious about how digital technologies can extend our ability to observe, understand and interact with the world around us. This curiosity has led me to work on everything from algorithms that track the flight of tiny insects to autonomous robots that travel through blueberry farms monitoring pollination.</p>
+      <p>I completed my PhD in Computer Science at Monash University in 2022, developing computer vision and deep learning methods for studying insect movement and pollination. Before that, I studied Mechatronics Engineering and Industrial and Manufacturing Engineering at the Asian Institute of Technology in Thailand.</p>
+
+      <h2>Bringing research and engineering together</h2>
+      <p>One of the things I enjoy most about my work is taking an idea from a research question through to a working system and seeing how it performs in the field.</p>
+      <p>Over the past eight years, I’ve worked across electronics, embedded computing, robotics, computer vision, machine learning and data analysis. My work often spans the entire development process, from designing sensing hardware and writing embedded software to developing algorithms, integrating systems and evaluating their performance in real-world conditions.</p>
+      <p>I particularly enjoy bringing together different sensing technologies, robotics and AI to develop systems that can operate autonomously, often in challenging environments with limited power, computing resources and connectivity.</p>
+      <p>Along the way, I’ve had the opportunity to collaborate with computer scientists, engineers, biologists, ecologists, agricultural researchers and industry partners in Australia and overseas. These experiences have shaped both the questions I pursue and how I approach them.</p>
+
+      <h2>Current work</h2>
+      <p>Through the Australian Research Council Linkage Project <a href="https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel">Precision Pollination</a>, I work with researchers and industry partners, including Costa Group and the Australian Blueberry Growers’ Association, to better understand crop pollination and its relationship with agricultural productivity.</p>
+      <p>As part of this research, I’ve developed and deployed autonomous robots and distributed camera systems on commercial blueberry farms in Australia. These systems have enabled us to study thousands of pollinator movements and interactions with flowers, providing insights into how pollination varies across farms and throughout the day.</p>
+      <p>My recent work has also expanded into biodiversity monitoring. With support from the National Geographic Society, I lead MAPIS, a research project developing an automated multi-camera imaging system that photographs insect pollinators from several perspectives to study their physical characteristics and monitor their diversity.</p>
+      <p>You can explore these and other developments on my <a href="{{ '/projects/' | relative_url }}">Projects</a> page.</p>
+
+      <h2>Research interests and outlook</h2>
+      <p>Many of the questions we can answer about the world depend on what we can observe, how accurately we can measure it and the scales at which we can collect information.</p>
+      <p>I’m interested in how advances in artificial intelligence, sensing and robotics can extend these capabilities. In particular, I’m curious about how we can combine different sources of information to understand complex systems, uncover relationships and investigate phenomena that have traditionally been difficult to observe.</p>
+      <p>While much of my research has focused on agriculture and ecology, my broader interests lie in developing intelligent and autonomous systems that can advance scientific discovery and help address challenges across science, engineering and society.</p>
+      <p>I’m equally interested in the sustainability of the technologies we develop, including how we can make them more accessible, use energy and computing resources efficiently, and minimise disturbance to the organisms and environments we study.</p>
+      <p>I believe some of the most interesting research questions emerge at the intersection of disciplines, and I’m always keen to learn from people who approach problems from different perspectives.</p>
+
+      <h2>Beyond research</h2>
+      <p>Outside work, I enjoy photography, music and movies.</p>
+      <p>I’m always happy to exchange ideas, explore opportunities for collaboration or hear about interesting research and engineering challenges. Whether you share similar interests, have a question about my work or would simply like to connect, please feel free to <a href="mailto:{{ p.email }}">get in touch</a>.</p>
+    </div>
+
+    <aside aria-label="Background">
+      <div class="panel">
+        <h2>Education</h2>
+        <ul class="plain">
+          <li><strong>PhD, Computer Science</strong> (2022)<br>Monash University, Australia<br><span class="muted">Supervisors: Prof. Alan Dorin, A/Prof. Adrian Dyer</span></li>
+          <li><strong>MEng, Industrial and Manufacturing Engineering</strong> (2017)<br>Asian Institute of Technology, Thailand</li>
+          <li><strong>BSE, Mechatronics Engineering</strong> (2015)<br>Asian Institute of Technology, Thailand</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Funding</h2>
+        <ul class="plain">
+          {%- for r in site.data.home.funding %}
+          <li>{{ r.html }} <span class="muted">({{ r.when }})</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Awards and recognition</h2>
+        <ul class="plain">
+          {%- for r in site.data.home.recognition %}
+          <li>{{ r.html }} <span class="muted">({{ r.when }})</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>Technical expertise</h2>
+        <p class="tags">
+          {%- assign skills = "Computer vision,Deep learning,Object detection,Multi-object tracking,Trajectory analysis,Edge AI,Embedded systems,Multi-camera systems,Sensor integration,Python,OpenCV,PyTorch,Raspberry Pi,Field deployment" | split: "," -%}
+          {%- for s in skills %}<span>{{ s }}</span>{% endfor %}
+        </p>
+      </div>
+      <div class="panel">
+        <h2>Profiles</h2>
+        <ul class="plain">
+          {%- for l in p.primary_links %}<li><a href="{{ l.url }}" rel="me noopener">{{ l.label }}</a></li>{% endfor %}
+          {%- for l in p.secondary_links %}<li><a href="{{ l.url }}" rel="noopener">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>

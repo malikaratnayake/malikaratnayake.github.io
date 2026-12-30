@@ -1,0 +1,67 @@
+---
+layout: page
+title: Software & Data
+heading: Software &amp; Data
+description: "Open-source software and research datasets by Malika Ratnayake: Polytrack, HyDaT Tracker, EcoMotionZip, TRAIT, BEElogger and annotated insect video, image and trajectory datasets."
+lede: "Released code and datasets, each linked to the project and paper it belongs to. Only items with a public repository or DOI are listed as released."
+permalink: /software/
+---
+{%- assign pubs_all = site.data.publications -%}
+<div class="section" style="padding-top:36px">
+  <div class="wrap">
+    <h2>Software</h2>
+    <ul class="sw-list">
+      {%- for s in site.data.software %}
+      <li class="sw">
+        <div>
+          <h3><a href="{{ s.repo }}">{{ s.name }}</a> {% include status.html key=s.status %}</h3>
+          {%- if s.long_name %}<p class="sw__long">{{ s.long_name }}</p>{% endif %}
+          <p>{{ s.summary }}</p>
+          {%- if s.outputs %}<p class="muted" style="font-size:.92rem"><strong>Outputs:</strong> {{ s.outputs }}</p>{% endif %}
+          {% include topics.html tags=s.tags %}
+          <ul class="sw__links">
+            <li><a href="{{ s.repo }}">GitHub repository {% include icon.html name="external" %}</a></li>
+            {%- if s.release %}<li><a href="{{ s.release }}">Paper release (wacv2027)</a></li>{% endif %}
+            {%- for pid in s.publications %}{% for x in pubs_all %}{% if x.id == pid %}
+            <li><a href="{{ x.links.doi | default: x.links.arxiv | default: x.links.paper | default: s.repo }}">Paper: {{ x.venue_short }}</a></li>
+            {%- endif %}{% endfor %}{% endfor %}
+            {%- if site.project_pages and s.project %}<li><a href="{{ s.project | relative_url }}">Project page</a></li>{% endif %}
+            {%- for pv in s.previous %}<li><a href="{{ pv.url }}">{{ pv.label }}</a></li>{% endfor %}
+          </ul>
+          {%- if s.image %}<figure><img src="{{ s.image | relative_url }}" alt="{{ s.image_alt }}" loading="lazy" decoding="async"></figure>{% endif %}
+          {%- if s.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ s.tbc }}</p>{% endif %}
+        </div>
+        <dl class="sw__aside">
+          {%- if s.licence != "" %}<dt>Licence</dt><dd>{{ s.licence }}</dd>{% else %}<dt>Licence</dt><dd>None stated in repository</dd>{% endif %}
+          <dt>Language</dt><dd>{{ s.language }}</dd>
+          {%- if s.stack != "" %}<dt>Built with</dt><dd>{{ s.stack }}</dd>{% endif %}
+        </dl>
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <div class="pending" style="margin-top:28px">
+      <h3>Not yet public: MAPIS</h3>
+      <p style="margin:0">MAPIS is in field testing and validation ahead of scientific publication. There is no public repository yet; a link will be added here when the paper is available. It is introduced on the <a href="{{ '/projects/' | relative_url }}">Projects</a> page.</p>
+    </div>
+
+    <h2 style="margin-top:64px">Datasets</h2>
+    <ul class="ds-list">
+      {%- for d in site.data.datasets %}
+      <li class="ds">
+        <h3><a href="{{ d.doi }}">{{ d.name }}</a></h3>
+        <p>{{ d.authors }} ({{ d.year }}){% if d.licence %} · {{ d.licence }}{% endif %} · <a href="{{ d.doi }}">{{ d.doi | remove: "https://" }}</a></p>
+        <p class="ds__sum">{{ d.summary }}</p>
+        {% include topics.html tags=d.tags %}
+        <ul class="pub__links">
+          {%- for pid in d.publications %}{% for x in pubs_all %}{% if x.id == pid %}
+          {%- assign paper_url = x.links.doi | default: x.links.arxiv | default: x.links.paper | default: x.links.code %}
+          <li>{% if paper_url %}<a href="{{ paper_url }}">Paper: {{ x.venue_short }}</a>{% else %}<a href="{{ '/publications/' | relative_url }}">Paper: {{ x.title }}</a>{% endif %}</li>
+          {%- if site.project_pages and x.links.project %}<li><a href="{{ x.links.project | relative_url }}">Project page</a></li>{% endif %}
+          {%- endif %}{% endfor %}{% endfor %}
+        </ul>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

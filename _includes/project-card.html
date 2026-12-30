@@ -1,0 +1,37 @@
+{%- comment -%}
+  One project card. Usage: {% include project-card.html p=project %}
+  Uses the project's card_* fields, falling back to its page fields.
+  Add show_status=true (Projects page) to show the project's status chip (card_status, else status) above the kicker.
+  card_funding is shown with show_status=true only (Projects page).
+  The card links to the project's own page only when project_pages is true in _config.yml.
+  Picture: card_image, else thumb/image, else a drawn card_art (trajectory | network | multicam | disturbance).
+{%- endcomment -%}
+{%- assign pr = include.p -%}
+{%- assign pic = pr.card_image | default: pr.thumb | default: pr.image -%}
+{%- assign pos = pr.card_pos | default: pr.image_pos -%}
+<article class="project-card">
+  {%- if site.project_pages %}
+  <a class="project-card__media{% if pr.card_bordered %} is-bordered{% endif %}" href="{{ pr.url | relative_url }}" tabindex="-1" aria-hidden="true">
+  {%- else %}
+  <div class="project-card__media{% if pr.card_bordered %} is-bordered{% endif %}" aria-hidden="true">
+  {%- endif %}
+    {%- if pic %}
+    <img src="{{ pic | relative_url }}" alt="" width="800" height="500" loading="lazy" decoding="async"{% if pos %} style="object-position:{{ pos }}"{% endif %}>
+    {%- elsif pr.card_art %}
+    {%- case pr.card_art %}{% when "trajectory" %}{% include art-trajectory.html %}{% when "network" %}{% include art-network.html %}{% when "multicam" %}{% include art-multicam.html %}{% when "disturbance" %}{% include art-disturbance.html %}{% endcase %}
+    {%- endif %}
+  {% if site.project_pages %}</a>{% else %}</div>{% endif %}
+  {%- if include.show_status %}
+  <p class="card-status">{% assign card_status = pr.card_status | default: pr.status %}{% include status.html key=card_status %}</p>
+  {%- endif %}
+  <p class="kicker">{{ pr.card_kind | default: pr.kind }}</p>
+  <h3 class="project-card__title">{% if site.project_pages %}<a href="{{ pr.url | relative_url }}">{% endif %}{{ pr.card_name | default: pr.acronym | default: pr.title }}{% if site.project_pages %}</a>{% endif %}</h3>
+  <p class="project-card__desc">{{ pr.card_summary | default: pr.summary }}</p>
+  {%- if pr.card_tags %}<p class="project-card__tags">{{ pr.card_tags }}</p>{% endif %}
+  {%- if include.show_status and pr.card_funding %}<p class="project-card__fund"><strong>Funding:</strong> {{ pr.card_funding }}</p>{% endif %}
+  {%- if pr.card_links %}
+  <ul class="project-card__links">
+    {%- for l in pr.card_links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+  </ul>
+  {%- endif %}
+</article>

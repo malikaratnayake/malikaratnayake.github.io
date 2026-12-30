@@ -1,0 +1,56 @@
+# ------------------------------------------------------------------
+# Site configuration — malikanr.com
+# GitHub Pages builds this site with Jekyll automatically on push.
+# Restart `jekyll serve` after editing this file (it is not hot-reloaded).
+# ------------------------------------------------------------------
+
+title: Malika Nisal Ratnayake
+description: >-
+  Computer vision and applied AI researcher at Monash University. Detection,
+  tracking, trajectory analysis, edge AI and field-deployed sensing systems
+  for challenging real-world environments.
+url: "https://malikanr.com"
+baseurl: ""
+lang: en-AU
+
+# Used to bold the site owner's name in author lists.
+author_name: "Malika Nisal Ratnayake"
+
+# Default social-preview image (relative to site root).
+og_image: /images/site/field-polytunnel-1600.jpg
+og_image_alt: "Malika Ratnayake walking between crop rows in a polytunnel, holding a laptop during field work"
+
+# Individual project pages (/projects/<name>/). Phase 1: off, projects appear as cards only.
+# To publish them later, set BOTH this and collections.projects.output to true.
+project_pages: false
+
+collections:
+  projects:
+    output: false
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - README.txt
+  - LICENSE
+  - LICENSE.txt
+  - .vscode
+  - .claude
+  - _archive
+  - vendor

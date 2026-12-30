@@ -1,0 +1,7 @@
+{%- comment -%}
+  GitHub-style topic tags. Usage: {% include topics.html tags=item.tags %}   (add max=3 to show only the first few)
+{%- endcomment -%}
+{%- if include.tags -%}
+{%- assign topic_max = include.max | default: 20 -%}
+<ul class="topics" aria-label="Topics">{% for t in include.tags limit: topic_max %}<li>{{ t }}</li>{% endfor %}</ul>
+{%- endif -%}

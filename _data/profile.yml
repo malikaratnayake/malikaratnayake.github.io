@@ -1,0 +1,48 @@
+# ------------------------------------------------------------------
+# Identity and contact details — shown in the header bar, hero and footer.
+# ------------------------------------------------------------------
+
+name: "Malika Nisal Ratnayake"
+name_suffix: "PhD"
+title: "Computer Vision & Applied AI Researcher"
+subtitle: "Perception, machine learning and intelligent sensing for real-world environments"
+tagline: "Computer Vision, Applied AI and Intelligent Sensing"
+
+position: "Postdoctoral Research Fellow"
+department: "Department of Data Science and AI"
+organisation: "Monash University"
+organisation_url: "https://www.monash.edu/it/dsai"
+location: "Melbourne, Australia"
+
+email: "malika.ratnayake@monash.edu"
+
+# Shown in the footer. Carried over from the previous site (Asaduz Zaman and Thusitha Dayaratne).
+# TO CONFIRM: does this still apply to the new portrait and field photographs?
+photo_credit: "Photo credits: Asaduz Zaman and Thusitha Dayaratne"
+
+# Primary links — always visible in the header contact bar.
+primary_links:
+  - { label: "GitHub",         icon: github,  url: "https://github.com/malikaratnayake" }
+  - { label: "LinkedIn",       icon: linkedin, url: "https://www.linkedin.com/in/malika-ratnayake/" }
+  - { label: "Google Scholar", icon: scholar, url: "https://scholar.google.com/citations?user=0QydmJAAAAAJ&hl=en" }
+
+# Secondary links — footer and About page.
+secondary_links:
+  - { label: "ORCID",           url: "https://orcid.org/0000-0002-0976-7019" }
+  - { label: "Monash profile",  url: "https://research.monash.edu/en/persons/malika-nisal-ratnayake-mudiyanselage" }
+  - { label: "National Geographic Explorer", url: "https://explorers.nationalgeographic.org/directory/malika-nisal-ratnayake" }
+  - { label: "ResearchGate",    url: "https://www.researchgate.net/profile/Malika-Ratnayake" }
+  - { label: "Bluesky",         url: "https://bsky.app/profile/malikanr.bsky.social" }
+  - { label: "X",               url: "https://x.com/MalikaRatnayake" }
+
+# Shown under the name in the Home sidebar (as text, not a badge or logo).
+explorer: { label: "National Geographic Explorer", url: "https://explorers.nationalgeographic.org/directory/malika-nisal-ratnayake" }
+
+# Home sidebar links, in display order (email is added automatically above these).
+sidebar_links:
+  - { label: "GitHub",         icon: github,       url: "https://github.com/malikaratnayake" }
+  - { label: "Google Scholar", icon: scholar,      url: "https://scholar.google.com/citations?user=0QydmJAAAAAJ&hl=en" }
+  - { label: "LinkedIn",       icon: linkedin,     url: "https://www.linkedin.com/in/malika-ratnayake/" }
+  - { label: "ResearchGate",   icon: researchgate, url: "https://www.researchgate.net/profile/Malika-Ratnayake" }
+  - { label: "Bluesky",        icon: bluesky,      url: "https://bsky.app/profile/malikanr.bsky.social" }
+  - { label: "X",              icon: x,            url: "https://x.com/MalikaRatnayake" }

@@ -1,737 +1,171 @@
-<!DOCTYPE HTML>
-<script src="https://kit.fontawesome.com/b9213b647e.js" crossorigin="anonymous"></script>
+---
+layout: default
+title: Home
+description: "Malika Nisal Ratnayake, PhD — computer vision and applied AI researcher at Monash University. Detection, tracking, trajectory analysis, edge AI and field-deployed sensing systems, with peer-reviewed publications and released software."
+---
+{%- assign p = site.data.profile -%}
+{%- assign h = site.data.home -%}
+{%- assign projects = site.projects | where_exp: "x", "x.home != false" | sort: "order" -%}
+{%- assign featured_pubs = site.data.publications | where: "featured", true | sort: "featured_order" -%}
+{%- assign media_ok = site.data.activities.media | where_exp: "m", "m.tbc == nil" -%}
+{%- assign sw_home = site.data.software | where: "home", true -%}
+{%- assign ds_home = site.data.datasets | where: "home", true -%}
+{%- assign ds_more = site.data.datasets.size | minus: ds_home.size -%}
+{%- assign students = site.data.students | where_exp: "x", "x.placeholder != true" -%}
 
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Malika Nisal Ratnayake</title>
-		<link rel="icon" type="image/png" href="images/IMG_29704.png" sizes="32x32" />
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-	</head>
-	<body class="is-preload">
+<div class="wrap home">
 
-		<!-- Header -->
-			<section id="header">
-				<header>
-					<span class="image avatar"><img src="images/IMG_2974.JPG" alt="right" /></span>
-					<h1 id="logo"><a href="#">Malika Nisal Ratnayake</a></h1>
-					<sub>PhD, Computer Science | Engineer </br>
-						2024 National Geographic Explorer </br>
-						 </sub>
-				</header>
-				<nav id="nav">
-					<ul>
-						<li><a href="#About_Me" class="active">About Me</a></li>
-						<!-- <li><a href="#CurrentResearch">Current Research</a></li> -->
-						<li><a href="#Publications">Publications</a></li>
-						<li><a href="#Talks">Talks and Presentations</a></li>
-						<li><a href="#Software">Software and Datasets</a></li>
-						<li><a href="#scicom">Media and Communications</a></li>
-						<!-- <li><a href="#five">Contact</a></li> -->
-					</ul>
-				</nav>
-				<footer>
-					<ul class="icons" style="font-size: 1.2em;">
-						<li><a href="https://scholar.google.com/citations?user=0QydmJAAAAAJ&hl=en" class="fa-brands fa-google-scholar" style="text-decoration: none;"></a></li>
-						<li><a href="https://bsky.app/profile/malikanr.bsky.social" class="fa-brands fa-bluesky" style="text-decoration: none !important;"></a></li>
-						<li><a href="https://twitter.com/MalikaRatnayake" class="fa-brands fa-x-twitter" style="text-decoration: none !important;"></a></li>
-						<li><a href="https://www.linkedin.com/in/malika-ratnayake/" class="fa-brands fa-linkedin" style="text-decoration: none !important;"></a></li>
-					<!-- </ul>
-					<ul class="icons" style="font-size: 1.5em;"> -->
-						<li><a href="https://www.researchgate.net/profile/Malika-Ratnayake" class="fa-brands fa-researchgate" style="text-decoration: none !important;"></a></li>
-						<li><a href="https://github.com/malikaratnayake" class="fa-brands fa-github" style="text-decoration: none;"></a></li>
-						<li><a href="mailto: malika.ratnayake@monash.edu" class="fa-regular fa-envelope" style="text-decoration: none !important;"></a></li>
-					</ul>
-				</footer>
-			</section>
+  <!-- Profile sidebar -->
+  <aside class="side" aria-label="Profile">
+    <div class="side-head">
+      <img class="portrait"
+           src="{{ '/images/site/portrait-640.jpg' | relative_url }}"
+           srcset="{{ '/images/site/portrait-320.jpg' | relative_url }} 320w, {{ '/images/site/portrait-640.jpg' | relative_url }} 640w"
+           sizes="(max-width: 640px) 92px, (max-width: 975px) 112px, 176px"
+           alt="Portrait of {{ p.name }}" width="176" height="176" fetchpriority="high">
+      <div>
+        <h1 class="name">{{ p.name }}<span class="visually-hidden">, {{ p.name_suffix }}</span></h1>
+        <p class="tagline">{{ p.tagline }}</p>
+      </div>
+    </div>
+    <p class="affil">{{ p.position }}<br>{{ p.department }}<br>{{ p.organisation }}, Melbourne</p>
+    <a class="il explorer" href="{{ p.explorer.url }}" rel="noopener">{% include icon.html name="globe" %}<span>{{ p.explorer.label }}</span></a>
+    <ul class="side-links" aria-label="Contact and profiles">
+      <li><a class="il" href="mailto:{{ p.email }}">{% include icon.html name="mail" %}<span>{{ p.email }}</span></a></li>
+      {%- for l in p.sidebar_links %}
+      <li><a class="il" href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.icon %}<span>{{ l.label }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </aside>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <div class="content">
 
-				<!-- Main -->
-					<div id="main">
+    <section class="intro" aria-label="Introduction">
+      {%- for para in h.intro %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+      <figure>
+        <img src="{{ h.figure.image | relative_url }}"
+             srcset="{{ h.figure.srcset_small | relative_url }} 900w, {{ h.figure.image | relative_url }} 1600w"
+             sizes="(max-width: 975px) 100vw, 664px"
+             alt="{{ h.figure.alt }}" width="1600" height="700" decoding="async">
+        <figcaption>{{ h.figure.caption }}</figcaption>
+      </figure>
+    </section>
 
-						<!-- One -->
-						<section id="About_Me">
-							<div class="image main" data-position="center">
-								<img src="images/banner_mnr.jpg" alt="" />
-							</div>
-							<div class="container">
-								<header class="minor">
-									<h3>About Me</h3>
-								</header>
-								<p align="justify">
-									Hi, I’m Malika Ratnayake! I am a <a href="https://research.monash.edu/en/persons/malika-ratnayake-ratnayake-mudiyanselage">Research Fellow</a> at the <a href="https://www.monash.edu/it/dsai">Department of Data Science and AI</a> at <a href="https://www.monash.edu/">Monash University</a>, Australia, and a <a href="https://explorers.nationalgeographic.org/directory/malika-nisal-ratnayake">2024 National Geographic Explorer</a>. My research focuses on the intersection of computer science, engineering, ecology, and agriculture, where I develop novel technologies and methods to advance insect pollination monitoring for agriculture and conservation.
-								</p>
-								<br />
-								<p align="justify">
-									I completed my PhD in Computer Science at Monash University in 2022, under the guidance of <a href="https://research.monash.edu/en/persons/alan-dorin">Professor Alan Dorin</a> and <a href="https://scholar.google.com/citations?user=cvTz-1gAAAAJ&hl=de">Associate Professor Adrian Dyer</a>. My doctoral research focused on creating <a href="https://doi.org/10.26180/21394416.v1">computer vision and deep learning frameworks</a> for automated pollination monitoring. 
-									Currently, I am part of an industry and government-funded <a href="https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel">collaborative project</a> at Monash University. My role involves designing and developing robotic and edge-computing solutions for real-time insect and crop monitoring in horticulture. This work involved extensive collaborations with industry partners to design and implement systems tailored to the specific needs of agricultural stakeholders.
-								</p>
-								<br />
-								
-								<p align="justify">
-									My research has been recognised through several prestigious awards and grants, including the <a href="https://www.nationalgeographic.org/society/">National Geographic Society (United States)</a> grant (2024), the Helmholtz Information and Data Science Academy Visiting Researcher grant (Germany, 2024), and the <a href="https://www.greentalents.de/">Green Talents Award for Outstanding Young Scientists in Sustainable Development</a> (2022) from the German Federal Ministry of Education and Research.
-								</p>
-								<br />
-								<p align="justify">
-									I am passionate about leveraging technology to address real-world challenges, deepening our understanding of the natural world to drive conservation efforts and improve quality of life. I am always eager to collaborate on innovative projects that blend science and technology. When I’m not working, I enjoy photography, music, and movies. Feel free to reach out to me via email or social media to discuss research collaborations, share ideas, or ask any questions.
-								</p>
-								<br />
-							</div>
-						</section>
-						
-						<!-- Four -->
-						<!-- <section id="CurrentResearch">
-							<div class="container">
-								<h3>Current Research</h3>
-								<br />
-								<ul>
-									<li><p><a href="https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel">Precision Pollination: Data-driven enhancements to boost crop yield</a></p>
-										<h5><strong>- Funding: </strong> Australian Research Council | Costa Group | Australian Blueberry Growers Association</br> 
-										- Australian Research Council (ARC) Linkage Project led by Prof. Alan Dorin
-										</h5>
-									</li>
+    <section aria-labelledby="h-projects">
+      <div class="sec-head">
+        <h2 id="h-projects">Selected projects</h2>
+        <a href="{{ '/projects/' | relative_url }}">All projects</a>
+      </div>
+      <div class="cards">
+        {%- for pr in projects limit: 6 %}{% include project-card.html p=pr %}{% endfor %}
+      </div>
+    </section>
 
-									<li><p>A Novel Camera Trap for Insect Pollinator Biodiversity Field Monitoring and Biometric Analysis</p>
-										<h5><strong>- Funding: </strong> National Geographic Society (United States)</br> 
-											</h5>
-									</li>
+    <section aria-labelledby="h-news">
+      <div class="sec-head">
+        <h2 id="h-news">News</h2>
+      </div>
+      <dl class="dl">
+        {%- for n in h.news limit: 5 %}
+        <dt>{{ n.when }}</dt>
+        <dd>{{ n.html }}</dd>
+        {%- endfor %}
+      </dl>
+    </section>
 
-									<li><p>Automated Camera Trap for Real-Time Data Collection and Classification of Insect Pollinators</p>
-										<h5><strong>- Funding: </strong> Helmholtz Information and Data Science Academy (Germany)</br> 
-											<strong>- Collaborators: </strong> German Center for Integrative Biodiversity Research (iDiv), Helmholtz Centre for Environmental Research (UFZ)
-											</h5>
-									</li>
+    <section aria-labelledby="h-pubs">
+      <div class="sec-head">
+        <h2 id="h-pubs">Selected publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications</a>
+      </div>
+      <dl class="dl dl--pubs">
+        {%- for pub in featured_pubs %}
+        {%- assign main = pub.links.doi | default: pub.links.arxiv | default: pub.links.pdf | default: pub.links.paper %}
+        <dt>{{ pub.year }}</dt>
+        <dd>
+          <div class="title">{% if main %}<a href="{{ main }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+          <div class="byline">{{ pub.authors_short | replace: "M. N. Ratnayake", "<strong>M. N. Ratnayake</strong>" }} · <em>{{ pub.home_venue | default: pub.venue_short }}</em></div>
+        </dd>
+        {%- endfor %}
+      </dl>
+    </section>
 
-								</ul>
-							</div>
-							</div> -->
-						
+    <section aria-labelledby="h-talks">
+      <div class="sec-head">
+        <h2 id="h-talks">Selected talks and presentations</h2>
+      </div>
+      <dl class="dl">
+        {%- for t in site.data.activities.talks limit: 5 %}
+        <dt>{{ t.year }}</dt>
+        <dd><strong>{{ t.kind }}</strong>, {{ t.event }}. <em>{{ t.title }}.</em>
+          {%- for l in t.links %}{% if l.label == "Video" or l.label == "Paper" %} <a href="{{ l.url }}">{{ l.label }}</a>{% endif %}{% endfor %}</dd>
+        {%- endfor %}
+      </dl>
+      <p class="media-links"><span class="label">News media</span>
+        {%- for m in media_ok %}<a href="{{ m.url }}">{{ m.outlet }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+    </section>
 
-						<!-- Two -->
-							<section id="Publications">
-								<div class="container">
-									<h3>Publications</h3>
-									<br />
-									<ul>
-										<li><p><a href="https://doi.org/10.1007/s11263-022-01715-4">A Motion-based Compression Algorithm for Resource-constrained Video Camera Traps</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Lex Gallon, Adel N Toosi, Alan Dorin <br />
-												Preprint published in arxiv.org
-												<pre>DOI:<a href="https://doi.org/10.48550/arXiv.2405.14419">doi.org/10.48550/arXiv.2405.14419</a> </pre>
-											</h5> 
-										</li>
+    <section aria-labelledby="h-software">
+      <div class="sec-head">
+        <h2 id="h-software">Software and data</h2>
+        <a href="{{ '/software/' | relative_url }}">All software and datasets</a>
+      </div>
+      <div class="cards cards--tight">
+        <div class="sublist">
+          <h3>Open-source software</h3>
+          <ul>
+            {%- for s in sw_home %}
+            <li><a class="il" href="{{ s.repo }}">{% include icon.html name="github" %}<span>{{ s.name }}</span></a><span>{{ s.short }}</span>{% include topics.html tags=s.tags max=3 %}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="sublist">
+          <h3>Open datasets</h3>
+          <ul>
+            {%- for d in ds_home %}
+            <li><a href="{{ d.doi }}">{{ d.short_name | default: d.name }}</a><span>{{ d.home_meta }}</span>{% include topics.html tags=d.tags max=3 %}</li>
+            {%- endfor %}
+            {%- if ds_more > 0 %}
+            <li class="muted">and {% case ds_more %}{% when 1 %}one{% when 2 %}two{% when 3 %}three{% when 4 %}four{% else %}{{ ds_more }}{% endcase %} more on the <a href="{{ '/software/' | relative_url }}">Software and data</a> page</li>
+            {%- endif %}
+          </ul>
+        </div>
+      </div>
+    </section>
 
-										<li><p><a href="https://doi.org/10.1007/s11263-022-01715-4">Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Don Chathurika Amarathunga, Asaduz Zaman, Adrian G Dyer, Alan Dorin <br />
-												Published in International Journal of Computer Vision 131, no. 3 (2023): 591-606.
-												<pre>DOI:<a href="https://doi.org/10.1007/s11263-022-01715-4">doi.org/10.1007/s11263-022-01715-4</a> | <a href="https://rdcu.be/c0BsR">Full-text Access</a> </pre>
-											</h5> 
-										</li>
-										<li><p>A World Without Bees: New Insights from Australia for Managing Sustainability in a Changing Climate</p>
-											<h5>Adrian G Dyer, Mani Shrestha, Jair E Garcia, Scarlett R Howard, <strong>Malika Nisal Ratnayake</strong>, Alan Dorin <br />
-												Published in the Proceedings of the Royal Society of Victoria, 135(1), 2023.
-												<pre>DOI:<a href="https://doi.org/10.1071/RS23003">doi.org/10.1071/RS23003"</a> </pre>
-											</h5> 
-										</li>
-										<li><p><a href="https://doi.org/10.1016/j.compag.2022.107462">Fine-Grained Image Classification of Microscopic Insect Pest Species: Western Flower Thrips and Plague Thrips</a></p>
-											<h5>Don Chathurika Amarathunga, <strong>Malika Nisal Ratnayake,</strong> John Grundy, Alan Dorin <br />
-												Published in Computers and Electronics in Agriculture 203 (2022) 107462
-												<pre>DOI:<a href="https://doi.org/10.1016/j.compag.2022.107462">doi.org/10.1016/j.compag.2022.107462</a> </pre>
-											</h5> 
-										</li>
+    {%- if students.size > 0 %}
+    <section aria-labelledby="h-students">
+      <div class="sec-head">
+        <h2 id="h-students">Student projects</h2>
+      </div>
+      {%- assign current_students = students | where: "status", "current" -%}
+      {%- if current_students.size > 0 %}
+      <p class="lead-line">{{ current_students.size }} student{% if current_students.size != 1 %}s{% endif %} currently supervised</p>
+      {%- endif %}
+      <ul class="rows">
+        {%- for st in students %}
+        {%- capture row_text %}<span><span class="row__title">{{ st.project }}</span><span class="row__meta">{{ st.level }}{% if st.period %} · {{ st.period }}{% endif %}{% if st.status == "completed" %} · Completed{% endif %}</span></span>{% endcapture %}
+        <li class="row">
+          {%- if st.url and st.url != "" %}
+          <a class="row__link" href="{{ st.url }}">{{ row_text }}<span class="row__chev" aria-hidden="true">&rsaquo;</span></a>
+          {%- else %}
+          <div class="row__body">{{ row_text }}</div>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
 
-										<li><p><a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/html/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.html">Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Adrian G. Dyer, Alan Dorin <br />
-												Published in Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. 2021.
-												<pre>DOI:<a href="https://doi.org/10.1109/CVPRW53098.2021.00327">doi.org/10.1109/CVPRW53098.2021.00327</a> </pre>
-											</h5> 
-										</li>
-										<li><p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251572">Towards precision apiculture: Traditional and technological insect monitoring methods in strawberry and raspberry crop polytunnels tell different pollination stories</a></p>
-											<h5>Scarlett R Howard, <strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Jair E Garcia, Alan Dorin <br />
-												Published in Plos one 16.5 (2021): e0251572
-												<pre>DOI:<a href="https://doi.org/10.1371/journal.pone.0251572">doi.org/10.1371/journal.pone.0251572</a> </pre>
-											</h5> 
-										</li>
-										<li><p><a href="https://doi.org/10.1371/journal.pone.0239504">Tracking individual honeybees among wildflower clusters with computer vision-facilitated pollinator monitoring</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Alan Dorin <br />
-												Published in Plos one 16.2 (2021): e0239504
-												<pre>DOI:<a href="https://doi.org/10.1371/journal.pone.0239504">doi.org/10.1371/journal.pone.0239504</a> </pre>
-											</h5> 
-										</li>
-										<li><p><a href="https://www.inderscienceonline.com/doi/abs/10.1504/IJLSM.2020.107384">A meta-heuristic for a bi-objective multi-commodity green distribution network</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Voratas Kachitvichyanukul, Huynh Trung Luong <br />
-												Published in International Journal of Logistics Systems and Management 36.2 (2020): 282-304. 
-												<pre>DOI:<a href="https://doi.org/10.1504/IJLSM.2020.107384">doi.org/10.1504/IJLSM.2020.107384</a> </pre>
-											</h5> 
-										</li>
-										<li><p><a href="https://doi.org/10.1007/978-981-13-0451-4_11">A multi-objective model for location-allocation problem with environmental considerations</a></p>
-											<h5><strong>Malika Nisal Ratnayake,</strong> Voratas Kachitvichyanukul, Huynh Trung Luong <br />
-												Published in Environmental Sustainability in Asian Logistics and Supply Chains, pp. 205-217. Springer, Singapore, 2019.
-												<pre>DOI:<a href="https://doi.org/10.1007/978-981-13-0451-4_11">doi.org/10.1007/978-981-13-0451-4_11</a> </pre>
-											</h5> 
-										</li>
+    <section id="contact" class="contact-cta" aria-labelledby="h-contact">
+      <div class="sec-head">
+        <h2 id="h-contact">Get in touch</h2>
+      </div>
+      <p>{{ h.contact }}</p>
+      <a class="btn" href="mailto:{{ p.email }}">Email me</a>
+    </section>
 
-										
-									</ul>
-									
-									<!-- <h4>A multi-objective model for location-allocation problem with environmental considerations</h4> -->
-									
-									<!-- <h6>A multi-objective model for location-allocation problem with environmental considerations</h6> -->
-									<!-- <ul class="feature-icons">
-										<li class="icon solid fa-code">Write all the code</li>
-										<li class="icon solid fa-cubes">Stack small boxes</li>
-										<li class="icon solid fa-book">Read books and stuff</li>
-										<li class="icon solid fa-coffee">Drink much coffee</li>
-										<li class="icon solid fa-bolt">Lightning bolt</li>
-										<li class="icon solid fa-users">Shadow clone technique</li>
-									</ul> -->
-								</div>
-							</section>
-
-						<!-- Three -->
-							<section id="Talks">
-								<div class="container">
-									<h3>Talks and Presentations</h3>
-									<br />
-									<!-- <p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer non. Adipiscing cubilia elementum integer. Integer eu ante ornare amet commetus.</p> -->
-									<div class="features">
-										<article>
-											<a href="images/CV4Animals_Malika_2022.jpg" class="image"><img src="images/CV4Animals_Malika_2022.jpg" alt="" /></a>
-											<div class="inner">
-												<p>Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination</p>
-												<h5>Invited poster presentation at "CV4Animals: Computer Vision for Animal Behavior Tracking and Modeling" workshop held in conjunction with Computer Vision and Pattern Recognition 2022 </h5>
-												<pre><a href="https://www.cv4animals.com/home">Workshop page</a> | <a href="images/CV4Animals_Malika_2022.jpg">Poster</a> | <a href="https://arxiv.org/abs/2205.04675">Paper</a></pre>
-											</div>
-										</article>
-
-										<article>
-											<a href="https://www.youtube.com/watch?v=jf5ww519CZw" class="image"><img src="images/cabk.png" alt="" /></a>
-											<div class="inner">
-												<p>Tracking Honey Bees with Machine Vision and Artificial Intelligence</p>
-												<h5>Invited Talk at the Central Association of Bee Keepers (CABK), United Kingdom (February 2022) </h5>
-												<pre><a href="https://www.cabk.org.uk/event/tracking-bees-with-machine-vision-and-ai/">Event page</a> | <a href="https://www.youtube.com/watch?v=jf5ww519CZw">Youtube Video</a></pre>
-											</div>
-										</article>
-
-										<article>
-											<a href="https://www.youtube.com/watch?v=qd31t3cQ-B8" class="image"><img src="images/MODSIM2021.jpg" alt="" /></a>
-											<div class="inner">
-												<p>Spatial Modelling of Cross-pollination in Crop Systems Through Multi-point Honeybee Tracking</p>
-												<h5>Oral presentation at the 24th International Congress on Modelling and Simulation (MODSIM2021)</h5>
-												<pre><a href="https://www.mssanz.org.au/modsim2021/">Conference page</a> | <a href="https://www.youtube.com/watch?v=qd31t3cQ-B8">Youtube Video</a> | <a href="https://www.researchgate.net/profile/Malika-Ratnayake/publication/360560430_Spatial_modelling_of_cross-pollination_in_crop_systems_through_multi-point_honeybee_tracking/links/627ddc71973bbb29cc79dab8/Spatial-modelling-of-cross-pollination-in-crop-systems-through-multi-point-honeybee-tracking.pdf">Paper</a></pre>
-											</div>
-										</article>
-
-										<article>
-											<a href="https://www.youtube.com/watch?v=_UFVNvyY2CI" class="image"><img src="images/agtech_video.png" alt="Watch the oral presentation" /></a>
-											<div class="inner">
-												<p>Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture</p>
-												<h5>Oral and Poster presentation at the "2nd Agriculture-Vision: Challenges & Oppotunities for Computer Vision in Agriculture" workshop held in conjunction with Computer Vision and Pattern Recognition 2021</h5>
-												<pre><a href="https://www.agriculture-vision.com/agriculture-vision-2021">Workshop page</a> | <a href="https://www.youtube.com/watch?v=_UFVNvyY2CI">Youtube Video</a> | <a href="images/cvpr21_agvision.jpg">Poster</a> | <a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/html/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.html">Paper</a></pre>
-											</div>
-										</article>
-
-										<article>
-											<a href="images/CV4Animals_Poster_2021.jpg" class="image"><img src="images/CV4Animals_Poster_2021.jpg" alt="Watch the oral presentation" /></a>
-											<div class="inner">
-												<p>Tracking Individual Honeybees among Wildflower Clusters with Computer Vision-facilitated Pollinator Monitoring</p>
-												<h5>Poster presentation at "CV4Animals: Computer Vision for Animal Behavior Tracking and Modeling" workshop held in conjunction with Computer Vision and Pattern Recognition 2021</h5>
-												<pre><a href="https://www.cv4animals.com/paper-2022">Workshop page</a> | <a href="images/CV4Animals_Poster_2021.jpg">Poster</a> | <a href="https://doi.org/10.1007/978-981-13-0451-4_11">Paper</a></pre>
-											</div>
-										</article>
-
-										<article>
-											<a href="https://figshare.com/articles/presentation/Decoding_Bees_with_Video_Recordings/12666389" class="image"><img src="images/VYT.PNG" alt="Watch the oral presentation" /></a>
-											<div class="inner">
-												<p>Decoding Bees with Video Recordings</p>
-												<h5>Submission for the Visualise Your Thesis Competition (2020)</h5>
-												<pre><a href="https://figshare.com/articles/presentation/Decoding_Bees_with_Video_Recordings/12666389">Video Link</a></pre>
-											</div>
-										</article>
-									</div>
-								</div>
-							</section>
-
-						<!-- Four -->
-						<section id="Software">
-							<div class="container">
-								<h3>Software</h3>
-								<br />
-								<ul>
-									<li><p><a href="https://github.com/malikaratnayake/Polytrack">Polytrack</a></p>
-										<h5>Tracking multiple species of insects simultaniously with flower interaction monitoring. </br> Previous versions: <a href="https://github.com/malikaratnayake/Polytrack2.0">Polytrack 2.0</a>  | <a href="https://github.com/malikaratnayake/Polytrack_v1">Polytrack_v1</a> <br /><pre><a href="https://github.com/malikaratnayake/Polytrack">Download</a> | <a href="https://rdcu.be/c0BsR">Paper</a></pre></h5>
-									</li>
-
-									<!-- <li><p><a href="https://github.com/malikaratnayake/Polytrack_v1">Polytrack v1</a></p>
-										<h5>Tracking multiple insects simultaniously<pre><a href="https://github.com/malikaratnayake/Polytrack_v1">Download</a> | <a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/html/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.html">Paper</a></pre></h5>
-									</li> -->
-
-									<li><p><a href="https://github.com/malikaratnayake/HyDaT_Tracker">HyDaT Tracker</a></p>
-										<h5>Tracking insect pollinators in complex dynamic environments.<pre><a href="https://github.com/malikaratnayake/HyDaT_Tracker">Download</a> | <a href="https://doi.org/10.1007/978-981-13-0451-4_11">Paper</a></pre></h5>
-									</li>
-								</ul>
-							<!-- </div> -->
-
-							<!-- <div class="container"> -->
-								<h3>Datasets</h3>
-								<br />
-								<ul>
-									<li><p><a href="https://doi.org/10.26180/21533760">Spatial monitoring and insect behavioural analysis dataset</a></p>
-										<h5><strong>Malika Nisal Ratnayake,</strong> Don Chathurika Amarathunga, Asaduz Zaman, Adrian G Dyer, Alan Dorin <br />
-											<pre>DOI:<a href="https://doi.org/10.26180/21533760">doi.org/10.26180/21533760</a> | <a href="https://doi.org/10.26180/21533760">Download</a> | <a href="https://doi.org/10.48550/arXiv.2205.04675">Paper</a></pre>
-										</h5>
-									</li>
-
-									<li><p><a href="https://doi.org/10.26180/21547650">Image dataset of two morphologically close thrip species: Western Flower Thrips and Plague Thrips</a></p>
-										<h5>Don Chathurika Amarathunga, <strong>Malika Nisal Ratnayake,</strong> John Grundy, Alan Dorin <br />
-											<pre>DOI:<a href="https://doi.org/10.26180/21547650">doi.org/10.26180/21547650</a> | <a href="https://doi.org/10.26180/21547650">Download</a> | <a href="https://doi.org/10.1016/j.compag.2022.107462">Paper</a></pre>
-										</h5>
-									</li>
-
-
-									<li><p><a href="https://bridges.monash.edu/articles/dataset/_/14531892">Monitoring insect pollination in strawberry and raspberry crop polytunnels</a></p>
-										<h5>Scarlett R Howard, <strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Jair E Garcia, Alan Dorin <br />
-											<pre>DOI:<a href="https://doi.org/10.26180/14531892">doi.org/10.26180/14531892</a> | <a href="https://doi.org/10.26180/14531892">Download</a> | <a href="https://doi.org/10.1371/journal.pone.0251572">Paper</a></pre>
-										</h5>
-									</li>
-
-									<li><p><a href="https://bridges.monash.edu/articles/dataset/Honeybee_video_tracking_data/12895433">Honeybee video tracking data</a></p>
-										<h5><strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Alan Dorin <br />
-											<pre>DOI:<a href="https://doi.org/10.26180/5f4c8d5815940">doi.org/10.26180/5f4c8d5815940</a> | <a href="https://doi.org/10.26180/5f4c8d5815940">Download</a> | <a href="https://doi.org/10.1007/978-981-13-0451-4_11">Paper</a></pre>
-										</h5>
-									</li>
-								</ul>
-
-
-							</div>
-
-
-
-						</section>
-
-						<!-- Four -->
-						<section id="scicom">
-							<div class="container">
-								<h3>Media and Communications</h3>
-								<br />
-								<ul>
-									<li><p><a href="https://theconversation.com/ai-can-track-bees-on-camera-heres-how-that-will-help-farmers-199406">AI can track bees on camera. Here’s how that will help farmers</a></p>
-										<h5>The Conversation</h5>
-									</li>
-
-									<li><p><a href="https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/">How AI can be used to track pollinators in strawberry crops</a></p>
-										<h5>Cosmos Magazine | Greenlight Project</h5>
-									</li>
-
-									<li><p><a href="https://www.stockandland.com.au/story/8114663/artificial-intelligence-research-helping-with-better-pollination-of-crops/?cs=4598">Research utilising artificial intelligence track insect movements</a></p>
-										<h5>Stock & Land</h5>
-									</li>
-									<li><p><a href="https://www.raspberrypi.com/news/pi-powered-pollination-monitors-support-farming-in-australia/">Pi-powered pollination monitors support farming in Australia</a></p>
-										<h5>Raspberry Pi News</h5>
-									</li>
-									<li><p><a href="https://www.thehindubusinessline.com/multimedia/audio/ai-can-help-track-insect-pollinators-heres-how-it-helps-farmers/article66622025.ece">AI can help track insect pollinators: Here’s how it helps farmers</a></p>
-										<h5>The Hindu Businessline Podcast</h5>
-									</li>
-									<li><p><a href="https://www.monash.edu/news/articles/farming-with-ai-optimising-pollination-for-better-food-production">Farming with AI: Optimising pollination for better food production</a></p>
-										<h5>Monash University | Media Release</h5>
-									</li>
-									<li><p><a href="https://2ser.com/ai-and-bees-a-game-changing-solution-to-better-fruit-farming/">AI and bees: A game-changing solution to better fruit farming</a></p>
-										<h5>2SER Radio</h5>
-									</li>
-								</ul>
-
-							</div>
-
-
-
-						</section>
-
-
-
-
-
-
-
-							<!-- <section id="four">
-								<div class="container">
-									<h3>Contact Me</h3>
-									<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer non. Adipiscing cubilia elementum integer. Integer eu ante ornare amet commetus.</p>
-									<form method="post" action="#">
-										<div class="row gtr-uniform">
-											<div class="col-6 col-12-xsmall"><input type="text" name="name" id="name" placeholder="Name" /></div>
-											<div class="col-6 col-12-xsmall"><input type="email" name="email" id="email" placeholder="Email" /></div>
-											<div class="col-12"><input type="text" name="subject" id="subject" placeholder="Subject" /></div>
-											<div class="col-12"><textarea name="message" id="message" placeholder="Message" rows="6"></textarea></div>
-											<div class="col-12">
-												<ul class="actions">
-													<li><input type="submit" class="primary" value="Send Message" /></li>
-													<li><input type="reset" value="Reset Form" /></li>
-												</ul>
-											</div>
-										</div>
-									</form>
-								</div>
-							</section> -->
-
-						<!-- Five -->
-						<!--
-							<section id="five">
-								<div class="container">
-									<h3>Elements</h3>
-
-									<section>
-										<h4>Text</h4>
-										<p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and this is <em>emphasized</em>.
-										This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-										This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally, <a href="#">this is a link</a>.</p>
-										<hr />
-										<header>
-											<h4>Heading with a Subtitle</h4>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<header>
-											<h5>Heading with a Subtitle</h5>
-											<p>Lorem ipsum dolor sit amet nullam id egestas urna aliquam</p>
-										</header>
-										<p>Nunc lacinia ante nunc ac lobortis. Interdum adipiscing gravida odio porttitor sem non mi integer non faucibus ornare mi ut ante amet placerat aliquet. Volutpat eu sed ante lacinia sapien lorem accumsan varius montes viverra nibh in adipiscing blandit tempus accumsan.</p>
-										<hr />
-										<h2>Heading Level 2</h2>
-										<h3>Heading Level 3</h3>
-										<h4>Heading Level 4</h4>
-										<h5>Heading Level 5</h5>
-										<h6>Heading Level 6</h6>
-										<hr />
-										<h5>Blockquote</h5>
-										<blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in faucibus lorem ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-										<h5>Preformatted</h5>
-										<pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
-
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-									</section>
-
-									<section>
-										<h4>Lists</h4>
-										<div class="row">
-											<div class="col-6 col-12-xsmall">
-												<h5>Unordered</h5>
-												<ul>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-												<h5>Alternate</h5>
-												<ul class="alt">
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Sagittis adipiscing lorem eleifend.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ul>
-											</div>
-											<div class="col-6 col-12-xsmall">
-												<h5>Ordered</h5>
-												<ol>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-													<li>Dolor pulvinar etiam magna etiam.</li>
-													<li>Etiam vel felis at lorem sed viverra.</li>
-													<li>Felis enim feugiat dolore viverra.</li>
-												</ol>
-												<h5>Icons</h5>
-												<ul class="icons">
-													<li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-													<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
-													<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-													<li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a></li>
-													<li><a href="#" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-													<li><a href="#" class="icon brands fa-tumblr"><span class="label">Tumblr</span></a></li>
-												</ul>
-											</div>
-										</div>
-										<h5>Actions</h5>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Default</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Default</a></li>
-										</ul>
-										<ul class="actions small">
-											<li><a href="#" class="button primary small">Small</a></li>
-											<li><a href="#" class="button small">Small</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<div class="row">
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary">Default</a></li>
-													<li><a href="#" class="button">Default</a></li>
-													<li><a href="#" class="button alt">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6 col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small">Small</a></li>
-													<li><a href="#" class="button small">Small</a></li>
-													<li><a href="#" class="button alt small">Small</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary fit">Default</a></li>
-													<li><a href="#" class="button fit">Default</a></li>
-													<li><a href="#" class="button alt fit">Default</a></li>
-												</ul>
-											</div>
-											<div class="col-3 col-6-medium col-12-xsmall">
-												<ul class="actions stacked">
-													<li><a href="#" class="button primary small fit">Small</a></li>
-													<li><a href="#" class="button small fit">Small</a></li>
-													<li><a href="#" class="button alt small fit">Small</a></li>
-												</ul>
-											</div>
-										</div>
-									</section>
-
-									<section>
-										<h4>Table</h4>
-										<h5>Default</h5>
-										<div class="table-wrapper">
-											<table>
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-
-										<h5>Alternate</h5>
-										<div class="table-wrapper">
-											<table class="alt">
-												<thead>
-													<tr>
-														<th>Name</th>
-														<th>Description</th>
-														<th>Price</th>
-													</tr>
-												</thead>
-												<tbody>
-													<tr>
-														<td>Item One</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Two</td>
-														<td>Vis ac commodo adipiscing arcu aliquet.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Three</td>
-														<td> Morbi faucibus arcu accumsan lorem.</td>
-														<td>29.99</td>
-													</tr>
-													<tr>
-														<td>Item Four</td>
-														<td>Vitae integer tempus condimentum.</td>
-														<td>19.99</td>
-													</tr>
-													<tr>
-														<td>Item Five</td>
-														<td>Ante turpis integer aliquet porttitor.</td>
-														<td>29.99</td>
-													</tr>
-												</tbody>
-												<tfoot>
-													<tr>
-														<td colspan="2"></td>
-														<td>100.00</td>
-													</tr>
-												</tfoot>
-											</table>
-										</div>
-									</section>
-
-									<section>
-										<h4>Buttons</h4>
-										<ul class="actions">
-											<li><a href="#" class="button primary">Primary</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt">Alternate</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary large">Large</a></li>
-											<li><a href="#" class="button">Default</a></li>
-											<li><a href="#" class="button alt small">Small</a></li>
-										</ul>
-										<ul class="actions fit">
-											<li><a href="#" class="button primary fit">Fit</a></li>
-											<li><a href="#" class="button fit">Fit</a></li>
-											<li><a href="#" class="button alt fit">Fit</a></li>
-										</ul>
-										<ul class="actions fit small">
-											<li><a href="#" class="button primary fit small">Fit + Small</a></li>
-											<li><a href="#" class="button fit small">Fit + Small</a></li>
-											<li><a href="#" class="button alt fit small">Fit + Small</a></li>
-										</ul>
-										<ul class="actions">
-											<li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button icon solid fa-download">Icon</a></li>
-											<li><a href="#" class="button alt icon solid fa-check">Icon</a></li>
-										</ul>
-										<ul class="actions">
-											<li><span class="button primary disabled">Primary</span></li>
-											<li><span class="button disabled">Default</span></li>
-											<li><span class="button alt disabled">Alternate</span></li>
-										</ul>
-									</section>
-
-									<section>
-										<h4>Form</h4>
-										<form method="post" action="#">
-											<div class="row gtr-uniform">
-												<div class="col-6 col-12-xsmall">
-													<input type="text" name="demo-name" id="demo-name" value="" placeholder="Name" />
-												</div>
-												<div class="col-6 col-12-xsmall">
-													<input type="email" name="demo-email" id="demo-email" value="" placeholder="Email" />
-												</div>
-												<div class="col-12">
-													<select name="demo-category" id="demo-category">
-														<option value="">- Category -</option>
-														<option value="1">Manufacturing</option>
-														<option value="1">Shipping</option>
-														<option value="1">Administration</option>
-														<option value="1">Human Resources</option>
-													</select>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-low" name="demo-priority" checked>
-													<label for="demo-priority-low">Low Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-normal" name="demo-priority">
-													<label for="demo-priority-normal">Normal Priority</label>
-												</div>
-												<div class="col-4 col-12-medium">
-													<input type="radio" id="demo-priority-high" name="demo-priority">
-													<label for="demo-priority-high">High Priority</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-copy" name="demo-copy">
-													<label for="demo-copy">Email me a copy of this message</label>
-												</div>
-												<div class="col-6 col-12-medium">
-													<input type="checkbox" id="demo-human" name="demo-human" checked>
-													<label for="demo-human">I am a human and not a robot</label>
-												</div>
-												<div class="col-12">
-													<textarea name="demo-message" id="demo-message" placeholder="Enter your message" rows="6"></textarea>
-												</div>
-												<div class="col-12">
-													<ul class="actions">
-														<li><input type="submit" value="Send Message" /></li>
-														<li><input type="reset" value="Reset" class="alt" /></li>
-													</ul>
-												</div>
-											</div>
-										</form>
-									</section>
-
-									<section>
-										<h4>Image</h4>
-										<h5>Fit</h5>
-										<span class="image fit"><img src="images/banner.jpg" alt="" /></span>
-										<div class="box alt">
-											<div class="row gtr-50 gtr-uniform">
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic03.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic01.jpg" alt="" /></span></div>
-												<div class="col-4"><span class="image fit"><img src="images/pic02.jpg" alt="" /></span></div>
-											</div>
-										</div>
-										<h5>Left &amp; Right</h5>
-										<p><span class="image left"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-										<p><span class="image right"><img src="images/avatar.jpg" alt="" /></span>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent. Donec accumsan interdum nisi, quis tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent tincidunt felis sagittis eget. tempus euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu felis iaculis volutpat ac adipiscing accumsan eu faucibus. Integer ac pellentesque praesent.</p>
-									</section>
-
-								</div>
-							</section>
-						-->
-
-					</div>
-
-				<!-- Footer -->
-					<section id="footer">
-						<div class="container">
-							<ul class="copyright">
-								<li>&copy; Malika Nisal Ratnayake (2024). All rights reserved.</li><li>Photo Credits: <a href="https://au.linkedin.com/in/asaduz-zaman">Asaduz Zaman</a> & <a href="https://au.linkedin.com/in/thusithathilina">Thusitha Dayaratne</a></li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
-</html>
+  </div>
+</div>

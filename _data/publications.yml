@@ -1,0 +1,263 @@
+# ------------------------------------------------------------------
+# PUBLICATIONS — single source of truth.
+# Rendered on: Publications page (all), Home (featured: true), and
+# project pages (listed by id in each project's `publications:` field).
+#
+# Fields
+#   id          unique key, referenced from project pages
+#   title, authors, year, venue, venue_short, details
+#   type        journal | conference | workshop | chapter | preprint | thesis
+#   status      published | accepted | preprint | under-review
+#   featured    true → shown under "Selected publications" on Home (order = featured_order);
+#               Home also uses authors_short (initials) and home_venue (short venue line)
+#   links       any of: doi, paper, pdf, arxiv, code, data, project, video, poster
+#   tbc         text shown as a visible "to confirm" note (remove once confirmed)
+#
+# KEEP ENTRIES SORTED NEWEST YEAR FIRST: the Publications page shows them in file order.
+# Your name is bolded automatically (see author_name in _config.yml).
+# Metadata below was verified against Crossref / arXiv / DataCite in Nov 2026.
+# ------------------------------------------------------------------
+
+# ---------- 2027 and accepted ----------
+- id: wacv2027
+  title: "Detecting Insect Flight Trajectories for Pollinator Monitoring with Camera Traps"
+  authors: "Malika Nisal Ratnayake, Alan Dorin"
+  year: 2027
+  venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  venue_short: "WACV 2027"
+  type: conference
+  featured: true
+  featured_order: 1
+  authors_short: "M. N. Ratnayake, A. Dorin"
+  home_venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  status: published
+  summary: "Recognises insect flight from 2D tracks alone using 125 interpretable, behaviour-informed motion features; 28,295 annotated tracks from 153 camera stations on two commercial farms."
+  links:
+    paper: "https://openaccess.thecvf.com/content/WACV2027/html/Ratnayake_Detecting_Insect_Flight_Trajectories_for_Pollinator_Monitoring_with_Camera_Traps_WACV_2027_paper.html"
+    code: "https://github.com/malikaratnayake/TRAIT"
+    data: "https://doi.org/10.26180/32737458"
+    project: "/projects/movement-based-classification/"
+
+- id: dicta2026
+  title: "Beyond Accuracy: Robustness and Deployment Trade-offs of Object Detectors for Dense Hive-Frame Comb Analysis"
+  authors: "Asaduz Zaman, Malika Nisal Ratnayake"
+  year: 2026
+  venue: "International Conference on Digital Image Computing: Techniques and Applications (DICTA)"
+  venue_short: "DICTA 2026"
+  type: conference
+  status: accepted
+
+# ---------- 2026 ----------
+- id: ijcv2026
+  title: "A Motion-Based Compression and Tracking System for Video Camera Trap-Based Insect Behaviour Studies"
+  authors: "Malika Nisal Ratnayake, Lex Gallon, Adel N. Toosi, Alan Dorin"
+  year: 2026
+  venue: "International Journal of Computer Vision"
+  venue_short: "IJCV 2026"
+  details: "134(5), 220"
+  type: journal
+  featured: true
+  featured_order: 2
+  authors_short: "M. N. Ratnayake, L. Gallon, A. N. Toosi, A. Dorin"
+  home_venue: "International Journal of Computer Vision"
+  status: published
+  open_access: true
+  summary: "Motion-selective compression for edge camera traps: 87% average data reduction, 47.1% better compression than stand-alone H.265, and a 97.5% detection rate on compressed footage."
+  links:
+    doi: "https://doi.org/10.1007/s11263-026-02803-5"
+    pdf: "https://link.springer.com/content/pdf/10.1007/s11263-026-02803-5.pdf"
+    arxiv: "https://arxiv.org/abs/2405.14419"
+    code: "https://github.com/malikaratnayake/EcoMotionZip"
+    data: "https://doi.org/10.26180/31645966"
+    project: "/projects/ecomotionzip/"
+
+- id: agricam2026
+  title: "AGRICAM: A Track-Mounted Crop Pollination Monitoring Robot"
+  authors: "Malika Nisal Ratnayake, Adel N. Toosi, James Cook, Romina Rader, Alan Dorin"
+  year: 2026
+  venue: "arXiv preprint arXiv:2608.29237"
+  venue_short: "Preprint 2026"
+  type: preprint
+  featured: true
+  featured_order: 3
+  authors_short: "M. N. Ratnayake, A. N. Toosi, J. Cook, R. Rader, A. Dorin"
+  home_venue: "arXiv preprint"
+  status: preprint
+  links:
+    arxiv: "https://arxiv.org/abs/2608.29237"
+    data: "https://doi.org/10.26180/35233936"
+    project: "/projects/agricam/"
+
+- id: beekeeper2026
+  title: "Computer Vision and Knowledge-Grounded Language Models for Intelligent Beekeeper Assistance"
+  authors: "Asaduz Zaman, Mohaimenul Azam Khan Raiaan, Malika Nisal Ratnayake"
+  year: 2026
+  venue: "arXiv preprint arXiv:2610.29283"
+  venue_short: "Preprint 2026"
+  type: preprint
+  status: preprint
+  links:
+    arxiv: "https://arxiv.org/abs/2610.29283"
+
+- id: hivenest-review
+  title: "Monitoring Native Eusocial and Semi-social Bees at Hive and Nest Entrances to Quantify Foraging and Guarding Behaviour"
+  authors: "Asaduz Zaman, Malika Nisal Ratnayake, Vanessa Kellermann, Alan Dorin"
+  year: 2026
+  venue: "Journal details to be added"
+  venue_short: "2026"
+  type: journal
+  status: published
+  tbc: "Add the journal name, year, volume and DOI."
+  links:
+    data: "https://doi.org/10.26180/32315067"
+
+# ---------- 2023 ----------
+- id: ijcv2023
+  title: "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination"
+  authors: "Malika Nisal Ratnayake, Don Chathurika Amarathunga, Asaduz Zaman, Adrian G. Dyer, Alan Dorin"
+  year: 2023
+  venue: "International Journal of Computer Vision"
+  venue_short: "IJCV 2023"
+  details: "131(3), 591–606"
+  type: journal
+  featured: true
+  featured_order: 4
+  authors_short: "M. N. Ratnayake, D. C. Amarathunga, A. Zaman, A. G. Dyer, A. Dorin"
+  home_venue: "International Journal of Computer Vision"
+  status: published
+  summary: "Multi-point edge video recording with offline multi-species insect tracking; four insect varieties tracked at nine stations with F-score above 0.8 for each."
+  links:
+    doi: "https://doi.org/10.1007/s11263-022-01715-4"
+    paper: "https://rdcu.be/c0BsR"
+    arxiv: "https://arxiv.org/abs/2205.04675"
+    code: "https://github.com/malikaratnayake/Polytrack"
+    data: "https://doi.org/10.26180/21533760"
+    project: "/projects/polytrack-hydat/"
+
+- id: rsv2023
+  title: "A World Without Bees: New Insights from Australia for Managing Sustainability in a Changing Climate"
+  authors: "Adrian G. Dyer, Mani Shrestha, Jair E. Garcia, Scarlett R. Howard, Malika Nisal Ratnayake, Alan Dorin"
+  year: 2023
+  venue: "Proceedings of the Royal Society of Victoria"
+  venue_short: "Proc. R. Soc. Vic. 2023"
+  details: "135(2), 20–29"
+  type: journal
+  status: published
+  links:
+    doi: "https://doi.org/10.1071/RS23003"
+
+# ---------- 2022 ----------
+- id: compag2022
+  title: "Fine-Grained Image Classification of Microscopic Insect Pest Species: Western Flower Thrips and Plague Thrips"
+  authors: "Don Chathurika Amarathunga, Malika Nisal Ratnayake, John Grundy, Alan Dorin"
+  year: 2022
+  venue: "Computers and Electronics in Agriculture"
+  venue_short: "COMPAG 2022"
+  details: "203, 107462"
+  type: journal
+  status: published
+  links:
+    doi: "https://doi.org/10.1016/j.compag.2022.107462"
+    data: "https://doi.org/10.26180/21547650"
+
+- id: phd2022
+  title: "Deep-learning and Computer-vision Facilitated Pollination Monitoring for Agriculture"
+  authors: "Malika Nisal Ratnayake"
+  year: 2022
+  venue: "PhD thesis, Monash University"
+  venue_short: "PhD thesis 2022"
+  type: thesis
+  status: published
+  links:
+    doi: "https://doi.org/10.26180/21394416.v1"
+
+# ---------- 2021 ----------
+- id: cvprw2021
+  title: "Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture"
+  authors: "Malika Nisal Ratnayake, Adrian G. Dyer, Alan Dorin"
+  year: 2021
+  venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW), Agriculture-Vision"
+  venue_short: "CVPRW 2021"
+  details: "pp. 2915–2924"
+  type: workshop
+  status: published
+  links:
+    doi: "https://doi.org/10.1109/CVPRW53098.2021.00327"
+    pdf: "https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/papers/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.pdf"
+    code: "https://github.com/malikaratnayake/Polytrack_v1"
+    video: "https://www.youtube.com/watch?v=_UFVNvyY2CI"
+    poster: "/images/cvpr21_agvision.jpg"
+    project: "/projects/polytrack-hydat/"
+
+- id: modsim2021
+  title: "Spatial Modelling of Cross-pollination in Crop Systems Through Multi-point Honeybee Tracking"
+  authors: "Malika Nisal Ratnayake, Adrian G. Dyer, Alan Dorin"
+  year: 2021
+  venue: "24th International Congress on Modelling and Simulation (MODSIM2021)"
+  venue_short: "MODSIM 2021"
+  type: conference
+  status: published
+  links:
+    pdf: "https://www.researchgate.net/profile/Malika-Ratnayake/publication/360560430_Spatial_modelling_of_cross-pollination_in_crop_systems_through_multi-point_honeybee_tracking/links/627ddc71973bbb29cc79dab8/Spatial-modelling-of-cross-pollination-in-crop-systems-through-multi-point-honeybee-tracking.pdf"
+    video: "https://www.youtube.com/watch?v=qd31t3cQ-B8"
+
+- id: plosone2021b
+  title: "Towards Precision Apiculture: Traditional and Technological Insect Monitoring Methods in Strawberry and Raspberry Crop Polytunnels Tell Different Pollination Stories"
+  authors: "Scarlett R. Howard, Malika Nisal Ratnayake, Adrian G. Dyer, Jair E. Garcia, Alan Dorin"
+  year: 2021
+  venue: "PLOS ONE"
+  venue_short: "PLOS ONE 2021"
+  details: "16(5), e0251572"
+  type: journal
+  status: published
+  open_access: true
+  links:
+    doi: "https://doi.org/10.1371/journal.pone.0251572"
+    data: "https://doi.org/10.26180/14531892"
+
+- id: plosone2021a
+  title: "Tracking Individual Honeybees among Wildflower Clusters with Computer Vision-facilitated Pollinator Monitoring"
+  authors: "Malika Nisal Ratnayake, Adrian G. Dyer, Alan Dorin"
+  year: 2021
+  venue: "PLOS ONE"
+  venue_short: "PLOS ONE 2021"
+  details: "16(2), e0239504"
+  type: journal
+  featured: true
+  featured_order: 5
+  authors_short: "M. N. Ratnayake, A. G. Dyer, A. Dorin"
+  home_venue: "PLOS ONE"
+  status: published
+  open_access: true
+  summary: "Hybrid detection-and-tracking (HyDaT) for unmarked insects outdoors: 86.6% tracking rate, 43% higher than a stand-alone YOLOv2 detector."
+  links:
+    doi: "https://doi.org/10.1371/journal.pone.0239504"
+    code: "https://github.com/malikaratnayake/HyDaT_Tracker"
+    data: "https://doi.org/10.26180/5f4c8d5815940"
+    poster: "/images/CV4Animals_Poster_2021.jpg"
+    project: "/projects/polytrack-hydat/"
+
+# ---------- Earlier work: operations research ----------
+- id: ijlsm2020
+  title: "A Meta-heuristic for a Bi-objective Multi-commodity Green Distribution Network"
+  authors: "Malika Nisal Ratnayake, Voratas Kachitvichyanukul, Huynh Trung Luong"
+  year: 2020
+  venue: "International Journal of Logistics Systems and Management"
+  venue_short: "IJLSM 2020"
+  details: "36(2), 282–304"
+  type: journal
+  status: published
+  links:
+    doi: "https://doi.org/10.1504/IJLSM.2020.107384"
+
+- id: springer2019
+  title: "A Multi-objective Model for Location-Allocation Problem with Environmental Considerations"
+  authors: "Malika Nisal Ratnayake, Voratas Kachitvichyanukul, Huynh Trung Luong"
+  year: 2019
+  venue: "Environmental Sustainability in Asian Logistics and Supply Chains, Springer"
+  venue_short: "Book chapter 2019"
+  details: "pp. 205–217"
+  type: chapter
+  status: published
+  links:
+    doi: "https://doi.org/10.1007/978-981-13-0451-4_11"

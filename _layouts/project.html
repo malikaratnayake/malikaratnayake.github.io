@@ -1,0 +1,102 @@
+---
+layout: default
+---
+{%- assign pubs = site.data.publications | where_exp: "x", "page.publications contains x.id" -%}
+{%- assign sw_names = page.software -%}
+<article class="project">
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/projects/' | relative_url }}">Projects</a> <span aria-hidden="true">/</span> <span>{{ page.acronym | default: page.title }}</span></nav>
+      <p class="eyebrow">{% include status.html key=page.status %} <span class="kind">{{ page.kind }}</span></p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.short }}</p>
+    </div>
+  </header>
+
+  <div class="wrap project__grid">
+    <div class="prose project__main">
+      {%- if page.status_note %}
+      <aside class="note note--{{ page.status }}" aria-label="Project status">
+        <strong>{% assign st = site.data.site.status[page.status] %}{{ st.label }}.</strong> {{ page.status_note }}
+      </aside>
+      {%- endif %}
+
+      {%- if page.image %}
+      <figure class="figure{% if page.image_fit == 'contain' %} is-contain{% endif %}">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}" loading="eager" decoding="async"{% if page.image_w %} width="{{ page.image_w }}" height="{{ page.image_h }}"{% endif %}>
+        {%- if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endif %}
+
+      {%- if page.facts %}
+      <dl class="facts" aria-label="Key figures">
+        {%- for f in page.facts %}
+        <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- if page.facts_source %}<p class="facts__src">{{ page.facts_source }}</p>{% endif %}
+      {%- endif %}
+
+      {{ content }}
+    </div>
+
+    <aside class="project__side" aria-label="Project details">
+      <div class="panel">
+        <h2>At a glance</h2>
+        <dl>
+          {%- if page.role %}<dt>My role</dt><dd>{{ page.role }}</dd>{% endif %}
+          {%- if page.period %}<dt>Period</dt><dd>{{ page.period }}</dd>{% endif %}
+          {%- if page.funding %}<dt>Funding</dt><dd>{{ page.funding }}</dd>{% endif %}
+          {%- if page.collaborators %}<dt>Collaborators</dt><dd>{{ page.collaborators }}</dd>{% endif %}
+          {%- if page.tags %}<dt>Technologies</dt><dd class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</dd>{% endif %}
+        </dl>
+      </div>
+
+      {%- if pubs.size > 0 %}
+      <div class="panel">
+        <h2>Publications</h2>
+        <ul class="plain">
+          {%- for x in pubs %}
+          <li>{% include status.html key=x.status %}<br>
+            {%- assign m = x.links.doi | default: x.links.arxiv -%}
+            {% if m %}<a href="{{ m }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %} <span class="muted">({{ x.venue_short }})</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+
+      {%- if sw_names %}
+      <div class="panel">
+        <h2>Software</h2>
+        <ul class="plain">
+          {%- for s in site.data.software %}{% if sw_names contains s.name %}
+          <li><a href="{{ s.repo }}">{{ s.name }}</a> <span class="muted">{{ s.licence }}{% if s.licence != "" %} · {% endif %}{{ s.language }}</span></li>
+          {%- endif %}{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+
+      {%- assign any_data = false -%}
+      {%- for d in site.data.datasets %}{% for pid in d.publications %}{% if pubs.size > 0 and page.publications contains pid %}{% assign any_data = true %}{% endif %}{% endfor %}{% endfor %}
+      {%- if any_data %}
+      <div class="panel">
+        <h2>Datasets</h2>
+        <ul class="plain">
+          {%- for d in site.data.datasets %}{% assign hit = false %}{% for pid in d.publications %}{% if page.publications contains pid %}{% assign hit = true %}{% endif %}{% endfor %}
+          {%- if hit %}<li><a href="{{ d.doi }}">{{ d.name }}</a> <span class="muted">({{ d.year }}{% if d.licence %}, {{ d.licence }}{% endif %})</span></li>{% endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+
+      {%- if page.links %}
+      <div class="panel">
+        <h2>Links</h2>
+        <ul class="plain">
+          {%- for l in page.links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+    </aside>
+  </div>
+</article>

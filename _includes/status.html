@@ -1,0 +1,2 @@
+{%- assign st = site.data.site.status[include.key] -%}
+<span class="status {{ st.class }}">{{ st.label | default: include.key }}</span>

@@ -1,0 +1,146 @@
+# ------------------------------------------------------------------
+# ACADEMIC ACTIVITIES — Academic Activities page (and Home highlights).
+# `tbc` renders a visible "to confirm" note; delete it once confirmed.
+# ------------------------------------------------------------------
+
+# Competitive funding where you are a named investigator or recipient.
+grants:
+  - title: "MAPIS: A novel camera trap for insect pollinator biodiversity field monitoring and biometric analysis"
+    funder: "National Geographic Society (USA)"
+    role: "Primary Chief Investigator (with Prof. Alan Dorin, CI)"
+    period: "2024–2027"
+    highlight: true
+  - title: "Automated camera trap for real-time data collection and classification of insect pollinators"
+    funder: "Helmholtz Information & Data Science Academy (HIDA), Germany — Visiting Researcher Grant"
+    role: "Grant recipient; hosted by iDiv and the Helmholtz Centre for Environmental Research (UFZ)"
+    period: "2024"
+    highlight: true
+
+# Projects you work on as a team member (not as a named investigator).
+projects:
+  - title: "Precision Pollination: Data-driven enhancements to boost crop yield"
+    funder: "Australian Research Council Linkage Project LP210200213"
+    partners: "Costa Group · Australian Blueberry Growers’ Association"
+    role: "Research Fellow: design and deployment of robotic, embedded and edge-AI monitoring systems"
+    period: "2023–2027"
+    url: "https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel"
+
+awards:
+  - title: "National Geographic Explorer"
+    body: "National Geographic Society"
+    year: "2024"
+    url: "https://explorers.nationalgeographic.org/directory/malika-nisal-ratnayake"
+  - title: "Green Talents Award for Outstanding Young Scientists in Sustainable Development"
+    body: "German Federal Ministry of Education and Research (BMBF)"
+    year: "2021"
+    url: "https://www.greentalents.de/"
+  - title: "Helmholtz Visiting Researcher Grant"
+    body: "Helmholtz Information & Data Science Academy (HIDA), Germany"
+    year: "2024"
+
+leadership:
+  - "Primary Chief Investigator, MAPIS (National Geographic Society, 2024–2027)."
+  - "Lead author and system developer for AGRICAM, EcoMotionZip, Polytrack, HyDaT and TRAIT."
+  - text: "Development lead for the DAIMS and MAPIS field platforms."
+    tbc: "Confirm this wording reflects your role."
+
+collaborations:
+  - { where: "Germany", who: "German Centre for Integrative Biodiversity Research (iDiv) and Helmholtz Centre for Environmental Research (UFZ)", what: "Automated camera traps for real-time insect pollinator classification (HIDA visit, 2024)" }
+  - { where: "Australia (industry)", who: "Costa Group and the Australian Blueberry Growers’ Association", what: "Commercial-farm deployment of pollination monitoring systems (ARC Linkage)" }
+  - { where: "Australia (academic)", who: "Monash University and RMIT University", what: "Computer vision for pollination ecology and insect behaviour" }
+
+# --- Placeholders: replace with real entries. ---
+supervision:
+  - text: "[Add research students you have supervised or co-supervised: level (PhD / Masters / Honours / intern), topic, years, and your role.]"
+    tbc: "No source available. Please supply details."
+
+teaching:
+  - text: "[Add teaching activities: unit code and name, role (lecturer / tutor / guest lecture), institution, years.]"
+    tbc: "No source available. Please supply details."
+
+service:
+  - text: "[Add peer review (journals and conferences), programme committees, workshop organisation, outreach roles.]"
+    tbc: "No source available. Please supply details."
+
+# Newest first; the Home page shows the first 5. `image` is optional.
+talks:
+  - title: "Detecting Insect Flight Trajectories for Pollinator Monitoring with Camera Traps"
+    kind: "Oral presentation"
+    event: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), United States"
+    year: 2027
+    links:
+      - { label: "Paper", url: "https://openaccess.thecvf.com/content/WACV2027/html/Ratnayake_Detecting_Insect_Flight_Trajectories_for_Pollinator_Monitoring_with_Camera_Traps_WACV_2027_paper.html" }
+  - title: "Studying Insect Behaviour with New Digital AI-Based Field Monitoring Technologies"
+    kind: "Oral presentation"
+    event: "ISBE Congress, Australia"
+    year: 2024
+  - title: "Motion-Based Video Compression for Resource-Constrained Camera Traps"
+    kind: "Oral presentation"
+    event: "CV4Animals Workshop, CVPR 2024, United States"
+    year: 2024
+    links:
+      - { label: "Paper", url: "https://arxiv.org/abs/2405.14419" }
+  - title: "Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination"
+    kind: "Invited poster"
+    event: "CV4Animals Workshop, CVPR 2022"
+    year: 2022
+    image: "/images/talks/CV4Animals_Malika_2022-640.jpg"
+    image_alt: "Poster: Spatial monitoring and insect behavioural analysis, CV4Animals 2022"
+    links:
+      - { label: "Workshop", url: "https://www.cv4animals.com/home" }
+      - { label: "Poster", url: "/images/CV4Animals_Malika_2022.jpg" }
+      - { label: "Paper", url: "https://arxiv.org/abs/2205.04675" }
+  - title: "Tracking Honey Bees with Machine Vision and Artificial Intelligence"
+    kind: "Invited talk"
+    event: "Central Association of Bee-Keepers (CABK), United Kingdom"
+    year: 2022
+    image: "/images/talks/cabk-640.jpg"
+    image_alt: "Title slide of the CABK invited talk on tracking honey bees with machine vision"
+    links:
+      - { label: "Event", url: "https://www.cabk.org.uk/event/tracking-bees-with-machine-vision-and-ai/" }
+      - { label: "Video", url: "https://www.youtube.com/watch?v=jf5ww519CZw" }
+  - title: "Spatial Modelling of Cross-pollination in Crop Systems Through Multi-point Honeybee Tracking"
+    kind: "Oral presentation"
+    event: "MODSIM2021, 24th International Congress on Modelling and Simulation"
+    year: 2021
+    image: "/images/talks/MODSIM2021-640.jpg"
+    image_alt: "Title slide of the MODSIM2021 presentation"
+    links:
+      - { label: "Conference", url: "https://www.mssanz.org.au/modsim2021/" }
+      - { label: "Video", url: "https://www.youtube.com/watch?v=qd31t3cQ-B8" }
+  - title: "Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture"
+    kind: "Oral and poster"
+    event: "Agriculture-Vision Workshop, CVPR 2021"
+    year: 2021
+    image: "/images/talks/agtech_video-640.jpg"
+    image_alt: "Title slide of the CVPR 2021 Agriculture-Vision workshop talk"
+    links:
+      - { label: "Workshop", url: "https://www.agriculture-vision.com/agriculture-vision-2021" }
+      - { label: "Video", url: "https://www.youtube.com/watch?v=_UFVNvyY2CI" }
+      - { label: "Poster", url: "/images/cvpr21_agvision.jpg" }
+  - title: "Tracking Individual Honeybees among Wildflower Clusters with Computer Vision-facilitated Pollinator Monitoring"
+    kind: "Poster"
+    event: "CV4Animals Workshop, CVPR 2021"
+    year: 2021
+    image: "/images/talks/CV4Animals_Poster_2021-640.jpg"
+    image_alt: "Poster: tracking individual honeybees among wildflower clusters, CV4Animals 2021"
+    links:
+      - { label: "Poster", url: "/images/CV4Animals_Poster_2021.jpg" }
+      - { label: "Paper", url: "https://doi.org/10.1371/journal.pone.0239504" }
+  - title: "Decoding Bees with Video Recordings"
+    kind: "Competition entry"
+    event: "Visualise Your Thesis, Monash University"
+    year: 2020
+    image: "/images/talks/VYT-640.jpg"
+    image_alt: "Still from the Visualise Your Thesis video ‘Decoding Bees with Video Recordings’"
+    links:
+      - { label: "Video", url: "https://figshare.com/articles/presentation/Decoding_Bees_with_Video_Recordings/12666389" }
+
+media:
+  - { title: "AI can track bees on camera. Here’s how that will help farmers", outlet: "The Conversation", kind: "Article", url: "https://theconversation.com/ai-can-track-bees-on-camera-heres-how-that-will-help-farmers-199406" }
+  - { title: "Farming with AI: Optimising pollination for better food production", outlet: "Monash University", kind: "Media release", url: "https://www.monash.edu/news/articles/farming-with-ai-optimising-pollination-for-better-food-production" }
+  - { title: "Pi-powered pollination monitors support farming in Australia", outlet: "Raspberry Pi News", kind: "Feature", url: "https://www.raspberrypi.com/news/pi-powered-pollination-monitors-support-farming-in-australia/" }
+  - { title: "AI can help track insect pollinators: Here’s how it helps farmers", outlet: "The Hindu BusinessLine", kind: "Podcast", url: "https://www.thehindubusinessline.com/multimedia/audio/ai-can-help-track-insect-pollinators-heres-how-it-helps-farmers/article66622025.ece" }
+  - { title: "AI and bees: A game-changing solution to better fruit farming", outlet: "2SER Radio", kind: "Radio", url: "https://2ser.com/ai-and-bees-a-game-changing-solution-to-better-fruit-farming/" }
+  - { title: "Research utilising artificial intelligence to track insect movements", outlet: "Stock & Land", kind: "Article", url: "https://www.stockandland.com.au/story/8114663/artificial-intelligence-research-helping-with-better-pollination-of-crops/?cs=4598" }
+  - { title: "How AI can be used to track pollinators in strawberry crops", outlet: "Cosmos Magazine", kind: "Article", url: "https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/", tbc: "This link now redirects to a general news page. Replace it with the article’s new URL or remove it." }

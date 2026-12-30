@@ -1,0 +1,28 @@
+# Main navigation (order = display order). `match` marks the item active for sub-pages. The name/logo links to Home.
+nav:
+  - { label: "About",           url: "/about/",        match: "/about/" }
+  - { label: "Projects",        url: "/projects/",     match: "/projects/" }
+  - { label: "Publications",    url: "/publications/", match: "/publications/" }
+  - { label: "Software & Data", url: "/software/",     match: "/software/" }
+
+# Status labels used for projects and publications.
+status:
+  published:     { label: "Published",          class: "s-published" }
+  released:      { label: "Released",           class: "s-published" }
+  active:        { label: "Actively maintained", class: "s-published" }
+  archived:      { label: "Archived",           class: "s-neutral" }
+  accepted:      { label: "Accepted",           class: "s-accepted" }
+  preprint:      { label: "Preprint",           class: "s-preprint" }
+  under-review:  { label: "Under review",       class: "s-preprint" }
+  deployed:      { label: "Field-deployed",     class: "s-accepted" }
+  field-testing: { label: "Field testing & validation", class: "s-field" }
+  ongoing:       { label: "Ongoing research",   class: "s-ongoing" }
+
+# Publication type labels (used by the Publications filter).
+pub_types:
+  journal:    "Journal"
+  conference: "Conference"
+  workshop:   "Workshop"
+  chapter:    "Book chapter"
+  preprint:   "Preprint / under review"
+  thesis:     "Thesis"

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign page_title = page.title | default: site.title -%}
+  {%- if page.url == "/" -%}
+    {%- assign full_title = site.title | append: " | " | append: site.data.profile.title -%}
+  {%- else -%}
+    {%- assign full_title = page_title | append: " | " | append: site.title -%}
+  {%- endif -%}
+  {%- assign desc = page.description | default: page.short | default: site.description -%}
+  {%- assign img = page.image | default: site.og_image -%}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ desc | strip_html | strip_newlines | escape }}">
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ full_title }}">
+  <meta property="og:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:image" content="{{ img | absolute_url }}">
+  <meta property="og:image:alt" content="{{ page.image_alt | default: site.og_image_alt | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title }}">
+  <meta name="twitter:description" content="{{ desc | strip_html | strip_newlines | escape }}">
+  <meta name="twitter:image" content="{{ img | absolute_url }}">
+  <meta name="twitter:image:alt" content="{{ page.image_alt | default: site.og_image_alt | escape }}">
+
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicon-32x32.png' | relative_url }}">
+
+  {%- comment -%} Fonts are self-hosted (see @font-face in site.css): no third-party request. Preload the two weights used above the fold. {%- endcomment %}
+  <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-400-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-600-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.data.profile.name }}",
+    "honorificSuffix": "{{ site.data.profile.name_suffix }}",
+    "jobTitle": "{{ site.data.profile.position }}",
+    "description": "{{ site.data.profile.title }}",
+    "url": "{{ site.url }}/",
+    "email": "mailto:{{ site.data.profile.email }}",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "{{ site.data.profile.organisation }}" },
+    "sameAs": [{% for l in site.data.profile.primary_links %}"{{ l.url }}"{% unless forloop.last %}, {% endunless %}{% endfor %}{% for l in site.data.profile.secondary_links %}, "{{ l.url }}"{% endfor %}]
+  }
+  </script>
+
+  {%- comment -%} Old single-page site used #About_Me, #Publications, #Talks, #Software, #scicom. Send those links to the new pages. {%- endcomment -%}
+  <script>
+    (function () {
+      var map = { "#About_Me": "/about/", "#Publications": "/publications/", "#Talks": "/#h-talks",
+                  "#Software": "/software/", "#scicom": "/#h-talks" };
+      var t = map[location.hash];
+      if (t && location.pathname === "/") location.replace(t);
+    })();
+  </script>
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {%- if page.scripts -%}
+    {%- for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>{% endfor -%}
+  {%- endif -%}
+</body>
+</html>

@@ -1,0 +1,105 @@
+---
+published: false   # page hidden; to restore, delete this line and add Activities back to nav in _data/site.yml
+layout: page
+title: Academic Activities
+description: "Research funding, awards, collaborations, supervision, teaching, invited talks and media for Malika Ratnayake, including National Geographic Society, Helmholtz (HIDA) and Green Talents recognition."
+lede: "Funding, recognition, collaborations and communication. A summary of academic standing, not an exhaustive record."
+permalink: /activities/
+head_extra: '<nav class="act-nav" aria-label="On this page"><ul class="chips"><li><a href="#funding">Funding</a></li><li><a href="#awards">Awards</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#collaborations">Collaborations</a></li><li><a href="#supervision">Supervision</a></li><li><a href="#teaching">Teaching</a></li><li><a href="#talks">Talks</a></li><li><a href="#service">Service</a></li><li><a href="#media">Media</a></li></ul></nav>'
+---
+{%- assign a = site.data.activities -%}
+<div class="wrap">
+
+  <section class="act-section" id="funding" aria-labelledby="funding-h">
+    <h2 id="funding-h">Research funding</h2>
+    <ul class="entry-list">
+      {%- for g in a.grants %}
+      <li class="entry"><span class="entry__when">{{ g.period }}</span><div>
+        <h3>{{ g.title }}</h3>
+        <p>{{ g.funder }}</p><p>{{ g.role }}</p>
+      </div></li>
+      {%- endfor %}
+    </ul>
+    <h3 style="margin-top:28px">Funded projects I contribute to</h3>
+    <ul class="entry-list">
+      {%- for g in a.projects %}
+      <li class="entry"><span class="entry__when">{{ g.period }}</span><div>
+        <h3><a href="{{ g.url }}">{{ g.title }}</a></h3>
+        <p>{{ g.funder }} · {{ g.partners }}</p><p>{{ g.role }}</p>
+      </div></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="act-section" id="awards" aria-labelledby="awards-h">
+    <h2 id="awards-h">Awards &amp; recognition</h2>
+    <ul class="entry-list">
+      {%- for w in a.awards %}
+      <li class="entry"><span class="entry__when">{{ w.year }}</span><div>
+        <h3>{% if w.url %}<a href="{{ w.url }}">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</h3>
+        <p>{{ w.body }}</p>
+        {%- if w.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ w.tbc }}</p>{% endif %}
+      </div></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="act-section" id="leadership" aria-labelledby="lead-h">
+    <h2 id="lead-h">Research leadership</h2>
+    <ul class="prose">
+      {%- for l in a.leadership %}
+      <li>{% if l.text %}{{ l.text }}{% if l.tbc %}<span class="tbc"><strong>To confirm:</strong> {{ l.tbc }}</span>{% endif %}{% else %}{{ l }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="act-section" id="collaborations" aria-labelledby="collab-h">
+    <h2 id="collab-h">International &amp; industry collaborations</h2>
+    <ul class="entry-list">
+      {%- for c in a.collaborations %}
+      <li class="entry"><span class="entry__when">{{ c.where }}</span><div><h3>{{ c.who }}</h3><p>{{ c.what }}</p></div></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  {%- assign act_secs = "supervision,teaching" | split: "," -%}
+  {%- for sec in act_secs %}
+  <section class="act-section" id="{{ sec }}" aria-labelledby="{{ sec }}-h">
+    <h2 id="{{ sec }}-h">{% if sec == "supervision" %}Research supervision &amp; mentoring{% else %}Teaching{% endif %}</h2>
+    {%- for item in a[sec] %}<p>{{ item.text }}</p>{% if item.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ item.tbc }}</p>{% endif %}{% endfor %}
+  </section>
+  {%- endfor %}
+
+  <section class="act-section" id="talks" aria-labelledby="talks-h">
+    <h2 id="talks-h">Selected invited &amp; conference presentations</h2>
+    {%- for t in a.talks %}
+    <div class="talk{% unless t.image %} talk--text{% endunless %}">
+      {%- if t.image %}
+      <img src="{{ t.image | relative_url }}" alt="{{ t.image_alt }}" width="640" height="360" loading="lazy" decoding="async">
+      {%- endif %}
+      <div>
+        <h3>{{ t.title }}</h3>
+        <p><strong>{{ t.kind }}</strong> · {{ t.event }} · {{ t.year }}</p>
+        {% if t.links %}<ul class="pub__links">{% for l in t.links %}<li><a href="{{ l.url | relative_url }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section class="act-section" id="service" aria-labelledby="service-h">
+    <h2 id="service-h">Academic &amp; professional service</h2>
+    {%- for item in a.service %}<p>{{ item.text }}</p>{% if item.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ item.tbc }}</p>{% endif %}{% endfor %}
+  </section>
+
+  <section class="act-section" id="media" aria-labelledby="media-h">
+    <h2 id="media-h">Media &amp; communication</h2>
+    <ul class="entry-list">
+      {%- for m in a.media %}
+      <li class="entry"><span class="entry__when">{{ m.kind }}</span><div>
+        <h3><a href="{{ m.url }}">{{ m.title }}</a></h3><p>{{ m.outlet }}</p>
+        {%- if m.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ m.tbc }}</p>{% endif %}
+      </div></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

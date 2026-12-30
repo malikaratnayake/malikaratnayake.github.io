@@ -1,0 +1,30 @@
+{%- comment -%}
+  One publication. Usage: {% include pub-item.html pub=pub %}   (add `filterable=true` on the Publications page)
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign main = pub.links.doi | default: pub.links.arxiv | default: pub.links.pdf | default: pub.links.paper -%}
+{%- assign bold_name = '<strong>' | append: site.author_name | append: '</strong>' -%}
+<li class="pub"{% if include.filterable %} data-type="{{ pub.type }}" data-status="{{ pub.status }}" data-year="{{ pub.year }}" data-text="{{ pub.title | append: ' ' | append: pub.authors | append: ' ' | append: pub.venue | append: ' ' | append: pub.venue_short | append: ' ' | append: pub.year | downcase | escape }}"{% endif %}>
+  <div class="pub__meta">
+    <span class="pub__year">{{ pub.venue_short | default: pub.year }}</span>
+    {% include status.html key=pub.status %}
+  </div>
+  <div class="pub__body">
+    <h3 class="pub__title">{% if main %}<a href="{{ main }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+    <p class="pub__authors">{{ pub.authors | replace: site.author_name, bold_name }}</p>
+    <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.details %}, {{ pub.details }}{% endif %}{% if pub.open_access %} <span class="oa">Open access</span>{% endif %}</p>
+    {%- if include.summary and pub.summary %}<p class="pub__summary">{{ pub.summary }}</p>{% endif %}
+    <ul class="pub__links">
+      {%- if pub.links.doi %}<li><a href="{{ pub.links.doi }}">DOI</a></li>{% endif %}
+      {%- if pub.links.paper %}<li><a href="{{ pub.links.paper }}">Paper</a></li>{% endif %}
+      {%- if pub.links.pdf %}<li><a href="{{ pub.links.pdf }}">PDF</a></li>{% endif %}
+      {%- if pub.links.arxiv %}<li><a href="{{ pub.links.arxiv }}">arXiv</a></li>{% endif %}
+      {%- if pub.links.code %}<li><a href="{{ pub.links.code }}">Code</a></li>{% endif %}
+      {%- if pub.links.data %}<li><a href="{{ pub.links.data }}">Dataset</a></li>{% endif %}
+      {%- if site.project_pages and pub.links.project %}<li><a href="{{ pub.links.project | relative_url }}">Project page</a></li>{% endif %}
+      {%- if pub.links.video %}<li><a href="{{ pub.links.video }}">Video</a></li>{% endif %}
+      {%- if pub.links.poster %}<li><a href="{{ pub.links.poster | relative_url }}">Poster</a></li>{% endif %}
+    </ul>
+    {%- if pub.tbc %}<p class="tbc"><strong>To confirm:</strong> {{ pub.tbc }}</p>{% endif %}
+  </div>
+</li>

@@ -1,0 +1,1211 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Malika Nisal Ratnayake — Research Fellow, Monash University</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Malika Nisal Ratnayake – Research Fellow at Monash University. Develops scalable computer vision and edge AI systems for environmental monitoring, precision agriculture, and intelligent sensing." />
+    <link rel="icon" type="image/png" href="images/078_Malika-photo.jpeg" sizes="32x32" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/b9213b647e.js" crossorigin="anonymous"></script>
+    <style>
+        /* ================================================
+           RESET & BASE
+        ================================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        :root {
+            --teal: #4acaa8;
+            --teal-dark: #38b394;
+            --teal-deeper: #2a8f74;
+            --teal-light: #e6f7f3;
+            --navy: #0d1f2d;
+            --navy-mid: #1a3347;
+            --text: #2d3748;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --border: #e2e8f0;
+            --bg: #ffffff;
+            --bg-alt: #f7fafc;
+            --shadow: 0 2px 8px rgba(0,0,0,0.07);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --max-width: 1100px;
+            --nav-height: 64px;
+            --transition: 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { max-width: 100%; display: block; }
+        a { color: var(--teal-dark); text-decoration: none; transition: color var(--transition); }
+        a:hover { color: var(--teal-deeper); }
+        ul { list-style: none; }
+        h1, h2, h3, h4, h5 { font-weight: 600; line-height: 1.3; color: var(--text); }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.125rem; }
+        p { margin-bottom: 1em; }
+        p:last-child { margin-bottom: 0; }
+
+        /* ================================================
+           UTILITIES
+        ================================================ */
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; }
+        .section-alt { background: var(--bg-alt); }
+
+        .section-title { font-size: 1.875rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+        .section-subtitle { font-size: 1rem; color: var(--text-muted); margin-bottom: 0.75rem; max-width: 560px; }
+        .section-title-bar { width: 48px; height: 4px; background: var(--teal); border-radius: 2px; margin-bottom: 2.5rem; }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--teal-light);
+            color: var(--teal-deeper);
+            border-radius: 99px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+
+        /* ================================================
+           NAVIGATION
+        ================================================ */
+        #navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            height: var(--nav-height);
+            transition: box-shadow var(--transition);
+        }
+        #navbar.scrolled { box-shadow: var(--shadow-md); }
+
+        .nav-inner {
+            max-width: var(--max-width); margin: 0 auto; padding: 0 2rem;
+            height: 100%; display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .nav-logo { font-size: 1.05rem; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+        .nav-logo:hover { color: var(--teal-dark); }
+
+        .nav-links { display: flex; align-items: center; gap: 0.125rem; }
+        .nav-links a {
+            display: block; padding: 0.4rem 0.7rem;
+            font-size: 0.875rem; font-weight: 500; color: var(--text-secondary);
+            border-radius: var(--radius-sm); transition: all var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--teal-dark); background: var(--teal-light); }
+
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+        .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: all var(--transition); }
+
+        /* ================================================
+           HERO
+        ================================================ */
+        #hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(13,31,45,0.88) 0%, rgba(17,58,69,0.8) 55%, rgba(29,74,61,0.78) 100%),
+                url('images/banner_mnr.jpg') center center / cover no-repeat;
+            display: flex; align-items: center;
+            padding-top: var(--nav-height);
+            position: relative; overflow: hidden;
+        }
+        #hero::before {
+            content: ''; position: absolute; top: -50%; right: -20%;
+            width: 80%; height: 200%;
+            background: radial-gradient(ellipse, rgba(74,202,168,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            display: grid; grid-template-columns: 1fr auto;
+            gap: 4rem; align-items: center; width: 100%; padding: 3rem 0;
+        }
+        .hero-text { color: white; }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.8125rem; font-weight: 600; color: var(--teal);
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;
+        }
+        .hero-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--teal); }
+
+        .hero-name {
+            font-size: clamp(2.5rem, 5vw, 3.75rem); font-weight: 700;
+            color: white; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem;
+        }
+        .hero-role { font-size: 1.125rem; font-weight: 400; color: rgba(255,255,255,0.7); margin-bottom: 1.25rem; line-height: 1.6; }
+        .hero-role strong { color: var(--teal); font-weight: 600; }
+
+        .hero-tagline { font-size: 1rem; color: rgba(255,255,255,0.6); max-width: 520px; margin-bottom: 2rem; line-height: 1.85; }
+
+        .hero-credentials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+        .hero-credential {
+            display: inline-flex; align-items: center; gap: 0.375rem;
+            padding: 0.35rem 0.8rem;
+            background: rgba(74,202,168,0.1); border: 1px solid rgba(74,202,168,0.22);
+            border-radius: 99px; font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.8);
+        }
+        .hero-credential i { color: var(--teal); font-size: 0.8rem; }
+
+        .hero-actions { display: flex; gap: 0.875rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.7rem 1.375rem; border-radius: var(--radius-sm);
+            font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+            transition: all var(--transition); text-decoration: none; border: none;
+        }
+        .btn-primary { background: var(--teal); color: var(--navy); }
+        .btn-primary:hover { background: var(--teal-dark); color: var(--navy); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(74,202,168,0.35); }
+        .btn-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.3); }
+        .btn-outline:hover { border-color: var(--teal); color: var(--teal); background: rgba(74,202,168,0.08); }
+
+        .hero-social { display: flex; gap: 0.625rem; }
+        .hero-social a {
+            display: flex; align-items: center; justify-content: center;
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.6);
+            font-size: 0.9375rem; transition: all var(--transition);
+        }
+        .hero-social a:hover { background: var(--teal); color: var(--navy); transform: translateY(-2px); }
+
+        .hero-photo { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(74,202,168,0.35); box-shadow: 0 0 0 8px rgba(74,202,168,0.08), 0 20px 60px rgba(0,0,0,0.4); }
+
+        /* ================================================
+           ABOUT
+        ================================================ */
+        .about-grid { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: start; }
+        .about-text p { color: var(--text-secondary); font-size: 1.0125rem; line-height: 1.85; }
+        .about-text p a { color: var(--teal-dark); font-weight: 500; }
+
+        .research-interests { margin-top: 2rem; }
+        .research-interests h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+        .interests-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+        .about-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+        .about-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.375rem; box-shadow: var(--shadow); }
+        .about-card h4 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+
+        .award-item { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.875rem; }
+        .award-item:last-child { margin-bottom: 0; }
+        .award-icon { flex-shrink: 0; width: 30px; height: 30px; background: var(--teal-light); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: var(--teal-deeper); font-size: 0.8125rem; }
+        .award-text { font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary); }
+        .award-text strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 0.1rem; font-size: 0.875rem; }
+
+        /* ================================================
+           GALLERY
+        ================================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 220px;
+            gap: 0.625rem;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: var(--radius-sm);
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item.tall { grid-row: span 2; }
+        .gallery-item.wide { grid-column: span 2; }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(13,31,45,0.6) 0%, transparent 50%);
+            opacity: 0; transition: opacity var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 1rem; color: white; font-size: 0.8125rem; font-weight: 500;
+            transform: translateY(4px); opacity: 0; transition: all var(--transition);
+        }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); opacity: 1; }
+
+        /* ================================================
+           PROJECTS
+        ================================================ */
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .project-card {
+            background: var(--bg); border-radius: var(--radius);
+            padding: 1.625rem; box-shadow: var(--shadow);
+            border: 1px solid var(--border); border-top: 4px solid var(--teal);
+            transition: all var(--transition); display: flex; flex-direction: column;
+        }
+        .project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+
+        .project-status {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.175rem 0.55rem; background: #ecfdf5; color: #065f46;
+            border-radius: 99px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+        }
+        .project-status::before { content: ''; display: block; width: 5px; height: 5px; border-radius: 50%; background: #10b981; }
+
+        .project-icon { width: 40px; height: 40px; background: var(--teal-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--teal-deeper); font-size: 1rem; }
+        .project-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.45; }
+        .project-card h3 a { color: var(--text); }
+        .project-card h3 a:hover { color: var(--teal-dark); }
+        .project-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; flex: 1; margin-bottom: 1.25rem; }
+        .project-meta { margin-top: auto; padding-top: 1.125rem; border-top: 1px solid var(--border); }
+        .project-meta-row { display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.5rem; font-size: 0.8rem; }
+        .project-meta-row:last-child { margin-bottom: 0; }
+        .project-meta-label { font-weight: 700; color: var(--text-muted); flex-shrink: 0; min-width: 72px; }
+        .project-meta-value { color: var(--text-secondary); line-height: 1.5; }
+
+        /* ================================================
+           PUBLICATIONS
+        ================================================ */
+        .publications-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+        .publication-item {
+            background: var(--bg); border-radius: var(--radius);
+            padding: 1.375rem 1.625rem; border: 1px solid var(--border);
+            border-left: 4px solid var(--teal); box-shadow: var(--shadow);
+            transition: border-left-color var(--transition);
+        }
+        .publication-item:hover { border-left-color: var(--teal-deeper); }
+        .publication-item.publication-item-review { border-left-color: #ea580c; }
+        .publication-item.publication-item-review:hover { border-left-color: #c2410c; }
+        .publications-subheading {
+            margin: 2rem 0 1rem; font-size: 0.85rem; font-weight: 800;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
+        }
+
+        .pub-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; line-height: 1.45; }
+        .pub-title a { color: var(--text); }
+        .pub-title a:hover { color: var(--teal-dark); }
+        .pub-authors { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .pub-authors strong { color: var(--text-secondary); font-weight: 600; }
+        .pub-venue { font-size: 0.8375rem; color: var(--text-muted); font-style: italic; margin-bottom: 0.75rem; }
+        .pub-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .pub-link {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 6px;
+            font-size: 0.7875rem; font-weight: 500; color: var(--text-secondary); transition: all var(--transition);
+        }
+        .pub-link:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-light); }
+
+        #pubMore { display: flex; flex-direction: column; gap: 1.25rem; }
+        #pubMore[hidden] { display: none !important; }
+
+        .pub-toggle-btn {
+            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            margin: 1.5rem auto 0;
+            padding: 0.65rem 1.5rem;
+            background: var(--bg); border: 1.5px solid var(--border);
+            border-radius: 99px; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-secondary); cursor: pointer; transition: all var(--transition);
+            font-family: inherit;
+        }
+        .pub-toggle-btn:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-light); }
+        .pub-toggle-btn i { transition: transform 0.25s ease; }
+        .pub-toggle-btn.open i { transform: rotate(180deg); }
+
+        /* ================================================
+           TALKS
+        ================================================ */
+        .talks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .talk-card {
+            background: var(--bg); border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition);
+        }
+        .talk-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .talk-image-wrap { position: relative; aspect-ratio: 16/9; overflow: hidden; display: block; }
+        .talk-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+        .talk-card:hover .talk-image-wrap img { transform: scale(1.04); }
+        .talk-image-overlay {
+            position: absolute; inset: 0; background: rgba(13,31,45,0.42);
+            opacity: 0; transition: opacity var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .talk-card:hover .talk-image-overlay { opacity: 1; }
+        .talk-image-overlay i { font-size: 2.25rem; color: white; }
+        .talk-body { padding: 1.125rem 1.25rem; }
+        .talk-body h4 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); line-height: 1.45; }
+        .talk-venue { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem; line-height: 1.5; }
+        .talk-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .talk-link {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.2rem 0.6rem; background: var(--bg-alt); border-radius: 6px;
+            font-size: 0.775rem; font-weight: 500; color: var(--text-secondary); transition: all var(--transition);
+        }
+        .talk-link:hover { background: var(--teal-light); color: var(--teal-deeper); }
+
+        /* ================================================
+           SOFTWARE & DATASETS
+        ================================================ */
+        .software-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 3rem; }
+        .datasets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .software-card, .dataset-card {
+            background: var(--bg); border-radius: var(--radius);
+            padding: 1.375rem; border: 1px solid var(--border);
+            box-shadow: var(--shadow); transition: all var(--transition);
+        }
+        .software-card:hover, .dataset-card:hover { box-shadow: var(--shadow-md); border-color: rgba(74,202,168,0.4); }
+        .card-icon-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.875rem; }
+        .card-icon { width: 40px; height: 40px; background: var(--teal-light); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--teal-deeper); font-size: 1rem; }
+        .card-type { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .software-card h4, .dataset-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .software-card h4 a, .dataset-card h4 a { color: var(--text); }
+        .software-card h4 a:hover, .dataset-card h4 a:hover { color: var(--teal-dark); }
+        .software-card p, .dataset-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1rem; }
+        .card-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .card-link {
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            padding: 0.2rem 0.6rem; border: 1px solid var(--border); border-radius: 6px;
+            font-size: 0.775rem; font-weight: 500; color: var(--text-secondary); transition: all var(--transition);
+        }
+        .card-link:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-light); }
+        .subsection-title { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 1.25rem; padding-bottom: 0.625rem; border-bottom: 2px solid var(--border); }
+
+        /* ================================================
+           MEDIA
+        ================================================ */
+        .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .media-card {
+            background: var(--bg); border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow); border: 1px solid var(--border); transition: all var(--transition);
+        }
+        .media-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+        .media-image-wrap { position: relative; aspect-ratio: 16/9; overflow: hidden; display: block; }
+        .media-image-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+        .media-card:hover .media-image-wrap img { transform: scale(1.04); }
+        .media-image-overlay {
+            position: absolute; inset: 0;
+            background: rgba(13,31,45,0.35);
+            opacity: 0; transition: opacity var(--transition);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .media-card:hover .media-image-overlay { opacity: 1; }
+        .media-image-overlay i { font-size: 1.75rem; color: white; }
+
+        .media-outlet-badge {
+            position: absolute; bottom: 0.625rem; left: 0.625rem;
+            background: rgba(13,31,45,0.75); backdrop-filter: blur(4px);
+            color: white; font-size: 0.72rem; font-weight: 600;
+            padding: 0.225rem 0.6rem; border-radius: 99px;
+            letter-spacing: 0.02em;
+        }
+
+        .media-body { padding: 1rem 1.125rem; }
+        .media-body a {
+            font-size: 0.9375rem; font-weight: 600; color: var(--text);
+            display: block; line-height: 1.45;
+        }
+        .media-body a:hover { color: var(--teal-dark); }
+        .media-type { display: flex; align-items: center; gap: 0.35rem; font-size: 0.775rem; color: var(--text-muted); font-weight: 500; margin-top: 0.4rem; }
+        .media-type i { color: var(--teal-deeper); font-size: 0.75rem; }
+
+        /* ================================================
+           FOOTER
+        ================================================ */
+        footer { background: var(--navy); color: rgba(255,255,255,0.45); text-align: center; padding: 2.25rem 2rem; font-size: 0.875rem; }
+        footer a { color: rgba(255,255,255,0.6); }
+        footer a:hover { color: var(--teal); }
+
+        /* ================================================
+           SCROLL TO TOP
+        ================================================ */
+        .scroll-top {
+            position: fixed; bottom: 1.75rem; right: 1.75rem;
+            width: 42px; height: 42px; background: var(--teal); color: var(--navy);
+            border: none; border-radius: 50%; font-size: 1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: var(--shadow-md); opacity: 0; transform: translateY(8px);
+            transition: all var(--transition); z-index: 99;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--teal-dark); transform: translateY(-2px); }
+
+        /* ================================================
+           RESPONSIVE
+        ================================================ */
+        @media (max-width: 1100px) {
+            .projects-grid, .talks-grid, .media-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.wide { grid-column: span 1; }
+        }
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-sidebar { flex-direction: row; flex-wrap: wrap; gap: 1rem; }
+            .about-card { flex: 1; min-width: 240px; }
+        }
+        @media (max-width: 768px) {
+            :root { --nav-height: 56px; }
+            .nav-links {
+                display: none; position: fixed; top: var(--nav-height); left: 0; right: 0;
+                background: white; flex-direction: column; padding: 1rem;
+                border-bottom: 1px solid var(--border); gap: 0.25rem;
+                box-shadow: var(--shadow-md); align-items: stretch;
+            }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; padding: 2rem 0; }
+            .hero-photo-wrap { order: -1; display: flex; justify-content: center; }
+            .hero-photo { width: 190px; height: 190px; }
+            .hero-eyebrow, .hero-credentials, .hero-actions, .hero-social { justify-content: center; }
+            .hero-tagline { margin: 0 auto 2rem; }
+            .section { padding: 3.5rem 0; }
+            h2 { font-size: 1.625rem; }
+            .projects-grid, .talks-grid, .media-grid, .software-grid, .datasets-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+            .gallery-item.tall { grid-row: span 1; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 1.25rem; }
+            .hero-photo { width: 150px; height: 150px; }
+            .hero-name { font-size: 2.25rem; }
+            .about-sidebar { flex-direction: column; }
+            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">Malika Nisal Ratnayake</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#talks">Talks</a></li>
+                <li><a href="#software">Software</a></li>
+                <li><a href="#media">Media</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <div class="hero-eyebrow">Research Fellow &middot; Monash University</div>
+                    <h1 class="hero-name">Malika Nisal<br>Ratnayake</h1>
+                    <p class="hero-role">
+                        <strong>PhD (Computer Science)</strong> &middot; <strong>BScEng (Mechatronics Engineering)</strong><br>
+                        Computer vision &middot; AI &middot; Edge computing &middot; Robotics
+                    </p>
+                    <p class="hero-tagline">
+                        Making data from complex environments useful in practice.
+                    </p>
+                    <div class="hero-credentials">
+                        <span class="hero-credential"><i class="fa-solid fa-compass"></i> 2024 National Geographic Explorer</span>
+                        <span class="hero-credential"><i class="fa-solid fa-leaf"></i> Green Talents Award 2022</span>
+                        <span class="hero-credential"><i class="fa-solid fa-flask"></i> Helmholtz Visiting Researcher 2024</span>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-microscope"></i> View Research</a>
+                        <a href="mailto:malika.ratnayake@monash.edu" class="btn btn-outline"><i class="fa-regular fa-envelope"></i> Get in Touch</a>
+                    </div>
+                    <div class="hero-social">
+                        <a href="https://scholar.google.com/citations?user=0QydmJAAAAAJ&hl=en" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>
+                        <a href="https://bsky.app/profile/malikanr.bsky.social" title="Bluesky"><i class="fa-brands fa-bluesky"></i></a>
+                        <a href="https://twitter.com/MalikaRatnayake" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/malika-ratnayake/" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://www.researchgate.net/profile/Malika-Ratnayake" title="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+                        <a href="https://github.com/malikaratnayake" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="hero-photo-wrap">
+                    <img src="images/078_Malika-photo-no-bg.png" alt="Malika Nisal Ratnayake" class="hero-photo" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="section-title-bar"></div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+<p>
+                    <p>
+                    Hi, I'm Malika, a <a href="https://research.monash.edu/en/persons/malika-ratnayake-ratnayake-mudiyanselage">Research Fellow</a> at <a href="https://www.monash.edu/">Monash University</a> and a <a href="https://explorers.nationalgeographic.org/directory/malika-nisal-ratnayake">2024 National Geographic Explorer</a>. I apply computer vision and AI to real-world monitoring problems in agriculture and ecological systems.
+                    </p>
+
+                    <p>
+                    My work focuses on building systems that operate outside controlled environments, where data is noisy and conditions change. I focus on making ideas that work in theory reliable in real-world settings.
+                    </p>
+
+                    <p>
+                    A significant part of my work is in industrial pollination monitoring, where I develop end-to-end systems to track insect behaviour and translate it into actionable insights for growers. Through an <a href="https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel">industry and government funded project</a>, I work with growers and research partners across Australia to deploy these systems, replacing manual observation with continuous, data-driven monitoring.
+                    </p>
+
+                    <p>
+                    Beyond specific applications, I am interested in building methods that transfer across domains. This extends to biodiversity monitoring, camera trap systems, and ecological sensing, where I am motivated by using AI to better understand and support natural systems, particularly in conservation and environmental management contexts.
+                    </p>
+
+                    <p>
+                    I completed my PhD in Computer Science at <a href="https://www.monash.edu/">Monash University</a> in 2022 under <a href="https://research.monash.edu/en/persons/alan-dorin">Professor Alan Dorin</a> and <a href="https://scholar.google.com/citations?user=cvTz-1gAAAAJ&hl=de">Associate Professor Adrian Dyer</a>, focusing on computer vision methods for automated pollination monitoring in outdoor environments.
+                    </p>
+
+                    <p>
+                    I enjoy working at the intersection of research and deployment, often in collaboration with industry and field partners. If you are working on a monitoring or sensing problem and think these ideas might be useful, I would be glad to connect.
+                    </p>
+                    <div class="research-interests">
+                        <h4>Research Interests</h4>
+                        <div class="interests-tags">
+                            <span class="tag">Computer Vision</span>
+                            <span class="tag">Edge AI</span>
+                            <span class="tag">Deep Learning</span>
+                            <span class="tag">Environmental Monitoring</span>
+                            <span class="tag">Intelligent Sensing</span>
+                            <span class="tag">Precision Agriculture</span>
+                            <span class="tag">Edge Computing</span>
+                            <span class="tag">Robotics</span>
+                            <span class="tag">Camera Traps</span>
+                            <span class="tag">Biodiversity Conservation</span>
+                            <span class="tag">Object Tracking</span>
+                            <span class="tag">Wildlife Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-sidebar">
+                    <div class="about-card">
+                        <h4>Affiliation</h4>
+                        <div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-building-columns"></i></div>
+                            <div class="award-text">
+                                <strong>Monash University</strong>
+                                Research Fellow &mdash; Dept. of Data Science &amp; AI
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <h4>Awards &amp; Recognition</h4>
+                        <div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-compass"></i></div>
+                            <div class="award-text">
+                                <strong>National Geographic Explorer (2024)</strong>
+                                National Geographic Society, United States
+                            </div>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-leaf"></i></div>
+                            <div class="award-text">
+                                <strong>Green Talents Award (2022)</strong>
+                                German Federal Ministry of Education &amp; Research
+                            </div>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-flask"></i></div>
+                            <div class="award-text">
+                                <strong>Helmholtz Visiting Researcher (2024)</strong>
+                                Helmholtz Information &amp; Data Science Academy, Germany
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-card">
+                        <h4>Education</h4>
+                        <div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="award-text">
+                                <strong>PhD, Computer Science (2022)</strong>
+                                Monash University, Australia
+                            </div>
+                        </div>
+						<div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="award-text">
+                                <strong>MEng, Industrial and Manufacturing Engineering (2017)</strong>
+                                Asian Institute of Technology, Thailand
+                            </div>
+                        </div>
+						<div class="award-item">
+                            <div class="award-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="award-text">
+                                <strong>BSE, Mechatronics Engineering (2015)</strong>
+                                Asian Institute of Technology, Thailand
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Projects -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">Research Projects</h2>
+            <div class="section-title-bar"></div>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <span class="project-status">Active</span>
+                    </div>
+                    <h3><a href="https://research.monash.edu/en/projects/precision-pollination-data-driven-enhancements-to-boost-crop-yiel">Precision Agricultural Monitoring: Data-Driven Enhancements to Boost Crop Yield</a></h3>
+                    <p>Designing and deploying an end-to-end edge AI pipeline for real-time insect and crop monitoring in commercial horticulture. Combines computer vision, robotic sensing, and embedded systems to deliver actionable agronomic intelligence directly in the field.</p>
+                    <div class="project-meta">
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Funding</span>
+                            <span class="project-meta-value">Australian Research Council (ARC) Linkage &middot; Costa Group &middot; Australian Blueberry Growers Association</span>
+                        </div>
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Role</span>
+                            <span class="project-meta-value">Research Fellow — edge AI &amp; robotic systems design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-icon"><i class="fa-solid fa-camera"></i></div>
+                        <span class="project-status">Active</span>
+                    </div>
+                    <h3>Intelligent Camera Trap Platform for Biodiversity Field Monitoring</h3>
+                    <p>Developing a novel hardware-software co-designed camera trap system optimised for resource-constrained field environments. Enables large-scale biodiversity monitoring and biometric analysis with on-device AI inference — no cloud connectivity required.</p>
+                    <div class="project-meta">
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Funding</span>
+                            <span class="project-meta-value">National Geographic Society, United States (2024)</span>
+                        </div>
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Role</span>
+                            <span class="project-meta-value">Principal Researcher</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-card-header">
+                        <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+                        <span class="project-status">Active</span>
+                    </div>
+                    <h3>Automated Field Classification System for Real-Time Ecological Sensing</h3>
+                    <p>Building an automated sensing platform combining camera trap hardware with real-time AI classification, designed for scalable deployment across diverse ecological environments. Developed in collaboration with leading European biodiversity research institutes.</p>
+                    <div class="project-meta">
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Funding</span>
+                            <span class="project-meta-value">Helmholtz Information &amp; Data Science Academy, Germany (2024)</span>
+                        </div>
+                        <div class="project-meta-row">
+                            <span class="project-meta-label">Partners</span>
+                            <span class="project-meta-value">iDiv &middot; Helmholtz Centre for Environmental Research (UFZ)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Publications</h2>
+            <div class="section-title-bar"></div>
+            <div class="publications-list">
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://doi.org/10.1007/s11263-026-02803-5">A Motion-Based Compression and Tracking System for Video Camera Trap-Based Insect Behaviour Studies</a></p>
+                    <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Lex Gallon, Adel N. Toosi, Alan Dorin</p>
+                    <p class="pub-venue">International Journal of Computer Vision 134, article 220 (2026)</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1007/s11263-026-02803-5" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://link.springer.com/content/pdf/10.1007/s11263-026-02803-5.pdf" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://doi.org/10.1007/s11263-022-01715-4">Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination</a></p>
+                    <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Don Chathurika Amarathunga, Asaduz Zaman, Adrian G Dyer, Alan Dorin</p>
+                    <p class="pub-venue">International Journal of Computer Vision 131, no. 3 (2023): 591&ndash;606</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1007/s11263-022-01715-4" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://rdcu.be/c0BsR" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title">A World Without Bees: New Insights from Australia for Managing Sustainability in a Changing Climate</p>
+                    <p class="pub-authors">Adrian G Dyer, Mani Shrestha, Jair E Garcia, Scarlett R Howard, <strong>Malika Nisal Ratnayake,</strong> Alan Dorin</p>
+                    <p class="pub-venue">Proceedings of the Royal Society of Victoria, 135(1), 2023</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1071/RS23003" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://www.publish.csiro.au/RS/RS23003" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://doi.org/10.1016/j.compag.2022.107462">Fine-Grained Image Classification of Microscopic Insect Pest Species: Western Flower Thrips and Plague Thrips</a></p>
+                    <p class="pub-authors">Don Chathurika Amarathunga, <strong>Malika Nisal Ratnayake,</strong> John Grundy, Alan Dorin</p>
+                    <p class="pub-venue">Computers and Electronics in Agriculture 203 (2022): 107462</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1016/j.compag.2022.107462" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4137865" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/html/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.html">Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture</a></p>
+                    <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Adrian G. Dyer, Alan Dorin</p>
+                    <p class="pub-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops, 2021</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1109/CVPRW53098.2021.00327" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/papers/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.pdf" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0251572">Towards Precision Apiculture: Traditional and Technological Insect Monitoring Methods in Strawberry and Raspberry Crop Polytunnels Tell Different Pollination Stories</a></p>
+                    <p class="pub-authors">Scarlett R Howard, <strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Jair E Garcia, Alan Dorin</p>
+                    <p class="pub-venue">PLOS ONE 16.5 (2021): e0251572</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1371/journal.pone.0251572" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0251572" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+                <div class="publication-item">
+                    <p class="pub-title"><a href="https://doi.org/10.1371/journal.pone.0239504">Tracking Individual Honeybees among Wildflower Clusters with Computer Vision-facilitated Pollinator Monitoring</a></p>
+                    <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Adrian G Dyer, Alan Dorin</p>
+                    <p class="pub-venue">PLOS ONE 16.2 (2021): e0239504</p>
+                    <div class="pub-links">
+                        <a href="https://doi.org/10.1371/journal.pone.0239504" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0239504" class="pub-link"><i class="fa-solid fa-file-pdf"></i> Full Text</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Collapsible publications -->
+            <div id="pubMore" hidden>
+                <div class="publications-list" style="margin-top: 1.25rem;">
+
+                    <div class="publication-item">
+                        <p class="pub-title"><a href="https://www.inderscienceonline.com/doi/abs/10.1504/IJLSM.2020.107384">A Meta-heuristic for a Bi-objective Multi-commodity Green Distribution Network</a></p>
+                        <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Voratas Kachitvichyanukul, Huynh Trung Luong</p>
+                        <p class="pub-venue">International Journal of Logistics Systems and Management 36.2 (2020): 282&ndash;304</p>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.1504/IJLSM.2020.107384" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-item">
+                        <p class="pub-title"><a href="https://doi.org/10.1007/978-981-13-0451-4_11">A Multi-objective Model for Location-Allocation Problem with Environmental Considerations</a></p>
+                        <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Voratas Kachitvichyanukul, Huynh Trung Luong</p>
+                        <p class="pub-venue">Environmental Sustainability in Asian Logistics and Supply Chains, Springer, Singapore (2019): 205&ndash;217</p>
+                        <div class="pub-links">
+                            <a href="https://doi.org/10.1007/978-981-13-0451-4_11" class="pub-link"><i class="fa-solid fa-link"></i> DOI</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="pub-toggle-btn" id="pubToggle" aria-expanded="false" aria-controls="pubMore">
+                <i class="fa-solid fa-chevron-down"></i> Show more publications
+            </button>
+
+            <h3 class="publications-subheading">Under Review</h3>
+            <div class="publications-list">
+
+                <div class="publication-item publication-item-review">
+                    <p class="pub-title">AGRICAM: A Track-mounted Crop Pollination Monitoring Robot</p>
+                    <p class="pub-authors"><strong>Malika Nisal Ratnayake,</strong> Adel N. Toosi, James Cook, Romina Rader, Alan Dorin</p>
+                </div>
+
+                <div class="publication-item publication-item-review">
+                    <p class="pub-title">Monitoring Native Eusocial and Semi-social Bees at Hive and Nest Entrances to Quantify Foraging and Guarding Behaviour</p>
+                    <p class="pub-authors">Asaduz Zaman, <strong>Malika Nisal Ratnayake,</strong> Vanessa Kellermann, Alan Dorin</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Talks -->
+    <section id="talks" class="section">
+        <div class="container">
+            <h2 class="section-title">Talks &amp; Presentations</h2>
+            <div class="section-title-bar"></div>
+            <div class="talks-grid">
+
+                <div class="talk-card">
+                    <a href="images/CV4Animals_Malika_2022.jpg" class="talk-image-wrap">
+                        <img src="images/CV4Animals_Malika_2022.jpg" alt="CV4Animals CVPR 2022 poster" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-regular fa-image"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Spatial Monitoring and Insect Behavioural Analysis Using Computer Vision for Precision Pollination</h4>
+                        <p class="talk-venue">Invited Poster &middot; CV4Animals Workshop, CVPR 2022</p>
+                        <div class="talk-links">
+                            <a href="https://www.cv4animals.com/home" class="talk-link"><i class="fa-solid fa-globe"></i> Workshop</a>
+                            <a href="images/CV4Animals_Malika_2022.jpg" class="talk-link"><i class="fa-regular fa-image"></i> Poster</a>
+                            <a href="https://arxiv.org/abs/2205.04675" class="talk-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talk-card">
+                    <a href="https://www.youtube.com/watch?v=jf5ww519CZw" target="_blank" rel="noopener" class="talk-image-wrap">
+                        <img src="images/cabk.png" alt="CABK talk" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-brands fa-youtube"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Tracking Honey Bees with Machine Vision and Artificial Intelligence</h4>
+                        <p class="talk-venue">Invited Talk &middot; Central Association of Bee Keepers (CABK), United Kingdom &mdash; February 2022</p>
+                        <div class="talk-links">
+                            <a href="https://www.cabk.org.uk/event/tracking-bees-with-machine-vision-and-ai/" class="talk-link"><i class="fa-solid fa-globe"></i> Event</a>
+                            <a href="https://www.youtube.com/watch?v=jf5ww519CZw" target="_blank" rel="noopener" class="talk-link"><i class="fa-brands fa-youtube"></i> Video</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talk-card">
+                    <a href="https://www.youtube.com/watch?v=qd31t3cQ-B8" target="_blank" rel="noopener" class="talk-image-wrap">
+                        <img src="images/MODSIM2021.jpg" alt="MODSIM 2021" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-brands fa-youtube"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Spatial Modelling of Cross-pollination in Crop Systems Through Multi-point Honeybee Tracking</h4>
+                        <p class="talk-venue">Oral Presentation &middot; 24th International Congress on Modelling and Simulation (MODSIM2021)</p>
+                        <div class="talk-links">
+                            <a href="https://www.mssanz.org.au/modsim2021/" class="talk-link"><i class="fa-solid fa-globe"></i> Conference</a>
+                            <a href="https://www.youtube.com/watch?v=qd31t3cQ-B8" target="_blank" rel="noopener" class="talk-link"><i class="fa-brands fa-youtube"></i> Video</a>
+                            <a href="https://www.researchgate.net/profile/Malika-Ratnayake/publication/360560430_Spatial_modelling_of_cross-pollination_in_crop_systems_through_multi-point_honeybee_tracking/links/627ddc71973bbb29cc79dab8/Spatial-modelling-of-cross-pollination-in-crop-systems-through-multi-point-honeybee-tracking.pdf" class="talk-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talk-card">
+                    <a href="https://www.youtube.com/watch?v=_UFVNvyY2CI" target="_blank" rel="noopener" class="talk-image-wrap">
+                        <img src="images/agtech_video.png" alt="CVPR AgriVision 2021" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-brands fa-youtube"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Towards Computer Vision and Deep Learning Facilitated Pollination Monitoring for Agriculture</h4>
+                        <p class="talk-venue">Oral &amp; Poster &middot; Agriculture-Vision Workshop, CVPR 2021</p>
+                        <div class="talk-links">
+                            <a href="https://www.agriculture-vision.com/agriculture-vision-2021" class="talk-link"><i class="fa-solid fa-globe"></i> Workshop</a>
+                            <a href="https://www.youtube.com/watch?v=_UFVNvyY2CI" target="_blank" rel="noopener" class="talk-link"><i class="fa-brands fa-youtube"></i> Video</a>
+                            <a href="images/cvpr21_agvision.jpg" class="talk-link"><i class="fa-regular fa-image"></i> Poster</a>
+                            <a href="https://openaccess.thecvf.com/content/CVPR2021W/AgriVision/html/Ratnayake_Towards_Computer_Vision_and_Deep_Learning_Facilitated_Pollination_Monitoring_for_CVPRW_2021_paper.html" class="talk-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talk-card">
+                    <a href="images/CV4Animals_Poster_2021.jpg" class="talk-image-wrap">
+                        <img src="images/CV4Animals_Poster_2021.jpg" alt="CV4Animals CVPR 2021 poster" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-regular fa-image"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Tracking Individual Honeybees among Wildflower Clusters with Computer Vision-facilitated Pollinator Monitoring</h4>
+                        <p class="talk-venue">Poster &middot; CV4Animals Workshop, CVPR 2021</p>
+                        <div class="talk-links">
+                            <a href="https://www.cv4animals.com/paper-2022" class="talk-link"><i class="fa-solid fa-globe"></i> Workshop</a>
+                            <a href="images/CV4Animals_Poster_2021.jpg" class="talk-link"><i class="fa-regular fa-image"></i> Poster</a>
+                            <a href="https://doi.org/10.1371/journal.pone.0239504" class="talk-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="talk-card">
+                    <a href="https://figshare.com/articles/presentation/Decoding_Bees_with_Video_Recordings/12666389" target="_blank" rel="noopener" class="talk-image-wrap">
+                        <img src="images/VYT.PNG" alt="Visualise Your Thesis 2020" loading="lazy" />
+                        <div class="talk-image-overlay"><i class="fa-solid fa-play"></i></div>
+                    </a>
+                    <div class="talk-body">
+                        <h4>Decoding Bees with Video Recordings</h4>
+                        <p class="talk-venue">Visualise Your Thesis Competition (2020)</p>
+                        <div class="talk-links">
+                            <a href="https://figshare.com/articles/presentation/Decoding_Bees_with_Video_Recordings/12666389" target="_blank" rel="noopener" class="talk-link"><i class="fa-solid fa-video"></i> Video</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Software & Datasets -->
+    <section id="software" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Software &amp; Datasets</h2>
+            <div class="section-title-bar"></div>
+
+            <h3 class="subsection-title">Software</h3>
+            <div class="software-grid">
+                <div class="software-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-code-branch"></i></div>
+                        <span class="card-type">Open Source</span>
+                    </div>
+                    <h4><a href="https://github.com/malikaratnayake/Polytrack">Polytrack</a></h4>
+                    <p>Multi-species insect tracking with simultaneous flower interaction monitoring. Tracks multiple insect species in complex environments and records flower visitation events in real time.</p>
+                    <div class="card-links">
+                        <a href="https://github.com/malikaratnayake/Polytrack" class="card-link"><i class="fa-brands fa-github"></i> Download</a>
+                        <a href="https://rdcu.be/c0BsR" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                        <a href="https://github.com/malikaratnayake/Polytrack2.0" class="card-link"><i class="fa-solid fa-clock-rotate-left"></i> v2.0</a>
+                        <a href="https://github.com/malikaratnayake/Polytrack_v1" class="card-link"><i class="fa-solid fa-clock-rotate-left"></i> v1</a>
+                    </div>
+                </div>
+                <div class="software-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+                        <span class="card-type">Open Source</span>
+                    </div>
+                    <h4><a href="https://github.com/malikaratnayake/HyDaT_Tracker">HyDaT Tracker</a></h4>
+                    <p>Hybrid Dynamic Tracking for insect pollinators in complex, dynamic environments with variable backgrounds and lighting conditions.</p>
+                    <div class="card-links">
+                        <a href="https://github.com/malikaratnayake/HyDaT_Tracker" class="card-link"><i class="fa-brands fa-github"></i> Download</a>
+                        <a href="https://doi.org/10.1007/s11263-022-01715-4" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Datasets</h3>
+            <div class="datasets-grid">
+                <div class="dataset-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="card-type">Dataset</span>
+                    </div>
+                    <h4><a href="https://doi.org/10.26180/21533760">Spatial Monitoring and Insect Behavioural Analysis Dataset</a></h4>
+                    <p>Video dataset for spatial monitoring and insect behavioural analysis of pollinators in crop environments. Ratnayake, Amarathunga, Zaman, Dyer, Dorin.</p>
+                    <div class="card-links">
+                        <a href="https://doi.org/10.26180/21533760" class="card-link"><i class="fa-solid fa-download"></i> Download</a>
+                        <a href="https://doi.org/10.48550/arXiv.2205.04675" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                    </div>
+                </div>
+                <div class="dataset-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="card-type">Dataset</span>
+                    </div>
+                    <h4><a href="https://doi.org/10.26180/21547650">Thrip Species Image Dataset</a></h4>
+                    <p>Image dataset of two morphologically close thrip species — Western Flower Thrips and Plague Thrips — for fine-grained image classification. Amarathunga, Ratnayake, Grundy, Dorin.</p>
+                    <div class="card-links">
+                        <a href="https://doi.org/10.26180/21547650" class="card-link"><i class="fa-solid fa-download"></i> Download</a>
+                        <a href="https://doi.org/10.1016/j.compag.2022.107462" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                    </div>
+                </div>
+                <div class="dataset-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="card-type">Dataset</span>
+                    </div>
+                    <h4><a href="https://bridges.monash.edu/articles/dataset/_/14531892">Strawberry &amp; Raspberry Polytunnel Pollination Dataset</a></h4>
+                    <p>Insect pollination monitoring data from strawberry and raspberry crop polytunnels. Howard, Ratnayake, Dyer, Garcia, Dorin.</p>
+                    <div class="card-links">
+                        <a href="https://doi.org/10.26180/14531892" class="card-link"><i class="fa-solid fa-download"></i> Download</a>
+                        <a href="https://doi.org/10.1371/journal.pone.0251572" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                    </div>
+                </div>
+                <div class="dataset-card">
+                    <div class="card-icon-row">
+                        <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                        <span class="card-type">Dataset</span>
+                    </div>
+                    <h4><a href="https://bridges.monash.edu/articles/dataset/Honeybee_video_tracking_data/12895433">Honeybee Video Tracking Data</a></h4>
+                    <p>Video tracking data for individual honeybee tracking among wildflower clusters for pollinator monitoring research. Ratnayake, Dyer, Dorin.</p>
+                    <div class="card-links">
+                        <a href="https://doi.org/10.26180/5f4c8d5815940" class="card-link"><i class="fa-solid fa-download"></i> Download</a>
+                        <a href="https://doi.org/10.1371/journal.pone.0239504" class="card-link"><i class="fa-solid fa-file-lines"></i> Paper</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Media & Communications -->
+    <section id="media" class="section">
+        <div class="container">
+            <h2 class="section-title">Media &amp; Communications</h2>
+            <div class="section-title-bar"></div>
+            <div class="media-grid">
+
+                <div class="media-card">
+                    <a href="https://theconversation.com/ai-can-track-bees-on-camera-heres-how-that-will-help-farmers-199406" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/banner_mnr.jpg" alt="The Conversation" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">The Conversation</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://theconversation.com/ai-can-track-bees-on-camera-heres-how-that-will-help-farmers-199406" target="_blank" rel="noopener">AI can track bees on camera. Here's how that will help farmers</a>
+                        <div class="media-type"><i class="fa-solid fa-newspaper"></i> Article</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/Wildlabs_Post_Images_new.jpg" alt="Cosmos Magazine" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">Cosmos Magazine</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/" target="_blank" rel="noopener">How AI can be used to track pollinators in strawberry crops</a>
+                        <div class="media-type"><i class="fa-solid fa-newspaper"></i> Greenlight Project</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://www.stockandland.com.au/story/8114663/artificial-intelligence-research-helping-with-better-pollination-of-crops/?cs=4598" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/agtech_video.png" alt="Stock and Land" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">Stock &amp; Land</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://www.stockandland.com.au/story/8114663/artificial-intelligence-research-helping-with-better-pollination-of-crops/?cs=4598" target="_blank" rel="noopener">Research utilising artificial intelligence to track insect movements</a>
+                        <div class="media-type"><i class="fa-solid fa-newspaper"></i> Article</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://www.raspberrypi.com/news/pi-powered-pollination-monitors-support-farming-in-australia/" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/banner_mnr.jpg" alt="Raspberry Pi News" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">Raspberry Pi News</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://www.raspberrypi.com/news/pi-powered-pollination-monitors-support-farming-in-australia/" target="_blank" rel="noopener">Pi-powered pollination monitors support farming in Australia</a>
+                        <div class="media-type"><i class="fa-solid fa-microchip"></i> Feature</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://www.thehindubusinessline.com/multimedia/audio/ai-can-help-track-insect-pollinators-heres-how-it-helps-farmers/article66622025.ece" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/Wildlabs_Post_Images_new.jpg" alt="The Hindu Businessline" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">The Hindu Businessline</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://www.thehindubusinessline.com/multimedia/audio/ai-can-help-track-insect-pollinators-heres-how-it-helps-farmers/article66622025.ece" target="_blank" rel="noopener">AI can help track insect pollinators: Here's how it helps farmers</a>
+                        <div class="media-type"><i class="fa-solid fa-podcast"></i> Podcast</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://www.monash.edu/news/articles/farming-with-ai-optimising-pollination-for-better-food-production" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/banner_mnr.jpg" alt="Monash University" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">Monash University</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://www.monash.edu/news/articles/farming-with-ai-optimising-pollination-for-better-food-production" target="_blank" rel="noopener">Farming with AI: Optimising pollination for better food production</a>
+                        <div class="media-type"><i class="fa-solid fa-building-columns"></i> Media Release</div>
+                    </div>
+                </div>
+
+                <div class="media-card">
+                    <a href="https://2ser.com/ai-and-bees-a-game-changing-solution-to-better-fruit-farming/" target="_blank" rel="noopener" class="media-image-wrap">
+                        <img src="images/agtech_video.png" alt="2SER Radio" loading="lazy" />
+                        <div class="media-image-overlay"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                        <span class="media-outlet-badge">2SER Radio</span>
+                    </a>
+                    <div class="media-body">
+                        <a href="https://2ser.com/ai-and-bees-a-game-changing-solution-to-better-fruit-farming/" target="_blank" rel="noopener">AI and bees: A game-changing solution to better fruit farming</a>
+                        <div class="media-type"><i class="fa-solid fa-radio"></i> Radio</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Malika Nisal Ratnayake &middot; <a href="mailto:malika.ratnayake@monash.edu">malika.ratnayake@monash.edu</a></p>
+        <p style="margin-top:0.4rem; font-size:0.8rem; opacity:0.7;">Photo credit: Malika Ratnayake</p>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Nav scroll shadow + scroll-to-top visibility
+        const navbar = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY > 50;
+            navbar.classList.toggle('scrolled', scrolled);
+            scrollTopBtn.classList.toggle('visible', scrolled);
+        }, { passive: true });
+
+        // Mobile nav toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Scroll to top
+        scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Active nav highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = navLinks.querySelectorAll('a');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+                }
+            });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+        sections.forEach(s => observer.observe(s));
+
+        // Collapsible publications
+        const pubToggle = document.getElementById('pubToggle');
+        const pubMore = document.getElementById('pubMore');
+        const hiddenPubCount = pubMore.querySelectorAll('.publication-item').length;
+
+        const updatePubToggleLabel = () => {
+            const isExpanded = !pubMore.hidden;
+            pubToggle.classList.toggle('open', isExpanded);
+            pubToggle.setAttribute('aria-expanded', String(isExpanded));
+            pubToggle.innerHTML = isExpanded
+                ? '<i class="fa-solid fa-chevron-down"></i> Show fewer publications'
+                : `<i class="fa-solid fa-chevron-down"></i> Show ${hiddenPubCount} more publication${hiddenPubCount === 1 ? '' : 's'}`;
+        };
+
+        if (hiddenPubCount === 0) {
+            pubToggle.hidden = true;
+        } else {
+            updatePubToggleLabel();
+            pubToggle.addEventListener('click', () => {
+                pubMore.hidden = !pubMore.hidden;
+                updatePubToggleLabel();
+            });
+        }
+    </script>
+</body>
+</html>

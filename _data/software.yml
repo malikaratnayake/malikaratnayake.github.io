@@ -1,0 +1,95 @@
+# ------------------------------------------------------------------
+# SOFTWARE — Software & Data page (and project pages via `project`).
+#   licence: only set when a licence file exists in the repository.
+#   status:  active | released | archived
+#   tags:    GitHub-style topics (lower-case, hyphenated). Home shows the first 3.
+# Verified against the GitHub repositories in Nov 2026.
+# ------------------------------------------------------------------
+
+- name: "Polytrack"
+  tags: [object-detection, tracking, insects, pollination, behavioural-ecology, biodiversity]
+  home: true
+  short: "Multi-species insect tracking with flower-visit records"
+  blurb: "Tracks multiple insect species outdoors and records flower visits; combines motion detection with a deep-learning detector of your choice."
+  repo: "https://github.com/malikaratnayake/Polytrack"
+  status: active
+  licence: "GPL-3.0"
+  language: "Python"
+  stack: "OpenCV · interchangeable deep-learning detectors"
+  summary: "Multi-species insect tracking in outdoor scenes with flower-interaction monitoring. Combines foreground–background segmentation with an interchangeable deep-learning object detector; optional second-stage verification model reduces false-positive tracks; reconstructs tracks from EcoMotionZip-compressed video."
+  outputs: "Per-insect tracks with flower visits, insect snapshots for species verification, flower tracks and positions."
+  publications: [ijcv2023, cvprw2021]
+  project: "/projects/polytrack-hydat/"
+  previous:
+    - { label: "Polytrack 2.0 (IJCV 2023, archived)", url: "https://github.com/malikaratnayake/Polytrack2.0" }
+    - { label: "Polytrack v1 (CVPRW 2021)", url: "https://github.com/malikaratnayake/Polytrack_v1" }
+
+- name: "EcoMotionZip"
+  tags: [video-compression, camera-traps, edge-computing, behavioural-ecology, biodiversity]
+  home: true
+  short: "Motion-based video compression, desktop and Raspberry Pi"
+  blurb: "Motion-based video compression for camera traps, as a desktop app or headless on a Raspberry Pi."
+  repo: "https://github.com/malikaratnayake/EcoMotionZip"
+  status: active
+  licence: "GPL-3.0"
+  language: "Python"
+  stack: "OpenCV · FFmpeg · PiCamera2"
+  summary: "Motion-based video compression for camera traps. Keeps only frames and regions containing movement, with a desktop app (macOS/Windows) and a headless mode for Raspberry Pi, including live compression while recording (beta)."
+  outputs: "Compressed video (X264, DIVX, FFV1, HEVC), frame-level CSV mapping each output frame to its source timestamp, optional JPEG snapshots."
+  publications: [ijcv2026]
+  project: "/projects/ecomotionzip/"
+
+- name: "TRAIT"
+  tags: [trajectory-classification, camera-traps, machine-learning, time-series-classification, feature-extraction, pollinator-monitoring]
+  home: true
+  short: "Trajectory classification pipeline, reproducible on CPU"
+  blurb: "Classifies camera-trap tracks as insect or not insect from 125 interpretable motion features."
+  long_name: "Trajectory Recognition for Automated Insect Tagging"
+  repo: "https://github.com/malikaratnayake/TRAIT"
+  release: "https://github.com/malikaratnayake/TRAIT/releases/tag/wacv2027"
+  status: released
+  licence: "GPL-3.0"
+  language: "Python"
+  stack: "scikit-learn · XGBoost · PyTorch · aeon"
+  summary: "Classifies camera-trap tracks as insect or not insect from motion alone, using 125 interpretable trajectory features. Includes station-disjoint evaluation, cross-farm tests, ablations and a reproducible pipeline for the WACV 2027 paper. Runs on CPU."
+  outputs: "Feature tables, trained classifiers, model comparisons, cross-farm and ablation results."
+  publications: [wacv2027]
+  project: "/projects/movement-based-classification/"
+
+- name: "BEElogger"
+  tags: [raspberry-pi, beehive-monitoring, environmental-sensing, edge-computing, stingless-bees]
+  home: true
+  short: "Hive-entrance video and micro-climate logger"
+  long_name: "Beehive Entrance and Environment Logger"
+  repo: "https://github.com/malikaratnayake/BEElogger"
+  status: released
+  licence: "GPL-3.0"
+  language: "Python"
+  stack: "Raspberry Pi 4 · Camera Module v2 · HTS221 · TSL2591"
+  summary: "Raspberry Pi system that records hive-entrance video alongside temperature, humidity, pressure and light data. Uses multi-threaded capture, on-device EcoMotionZip compression and unit-health diagnostics; designed for stingless-bee monitoring."
+  outputs: "Compressed hive-entrance video, continuous micro-climate logs, diagnostics log."
+  image: "/images/projects/beelogger-pipeline-1600.jpg"
+  image_alt: "BEElogger data-collection pipeline: a video recording thread, an EcoMotionZip video processing thread, and a sensor and unit-management thread writing to storage."
+
+- name: "HyDaT Tracker"
+  tags: [object-detection, tracking, honeybee, computer-vision, pollination]
+  long_name: "Hybrid Detection and Tracking"
+  repo: "https://github.com/malikaratnayake/HyDaT_Tracker"
+  status: archived
+  licence: ""
+  language: "Python (Jupyter)"
+  stack: "YOLOv2 (Darkflow) · KNN background subtraction · OpenCV"
+  summary: "Tracks unmarked honeybees among wildflower clusters, handling occlusion, re-emergence and exits from view. Includes analysis notebooks for foraging behaviour in two ground-cover plants."
+  outputs: "Insect trajectories and foraging analyses."
+  publications: [plosone2021a]
+  project: "/projects/polytrack-hydat/"
+
+- name: "AGRICAM documentation"
+  tags: [field-robotics, documentation, pollinator-monitoring, precision-agriculture]
+  repo: "https://github.com/malikaratnayake/AGRICAM_Docs"
+  status: released
+  licence: "GPL-3.0"
+  language: "Docs"
+  stack: ""
+  summary: "Documentation and user guide for the AGRICAM pollination-monitoring robot."
+  project: "/projects/agricam/"

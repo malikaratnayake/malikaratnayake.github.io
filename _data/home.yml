@@ -1,0 +1,46 @@
+# ------------------------------------------------------------------
+# HOME PAGE content (index.html). Projects, publications, talks, media,
+# software and datasets come from their own data files / collections;
+# this file holds only the text that is specific to the Home page.
+# Values may contain inline HTML (links, <strong>, <em>).
+# ------------------------------------------------------------------
+
+intro:
+  - "Hi, I’m Malika! I am a computer vision and applied AI researcher developing robust and resource-efficient methods for visual perception, movement analysis and intelligent sensing in complex, real-world environments."
+  - "With a background in mechatronics engineering and a PhD in Computer Science, I bring together computer vision, sensing technologies, embedded computing and robotics to develop new computational methods and validate them in real-world settings."
+  - "Much of my research focuses on agriculture and biodiversity, where I explore how intelligent technologies can advance our understanding of the natural world while enabling scalable, resource-efficient and minimally invasive observations."
+  - "Here, you can explore my research, publications and software. I welcome opportunities for collaboration across disciplines."
+
+figure:
+  image: /images/site/field-polytunnel-1600.jpg
+  srcset_small: /images/site/field-polytunnel-900.jpg
+  alt: "Malika working on a laptop in a commercial berry polytunnel"
+  caption: "Fieldwork in a commercial berry polytunnel, Victoria. Photo: Asaduz Zaman."
+
+# Newest first. The Home page shows only the first 5.
+news:
+  - when: "Jan 2027"
+    html: 'Paper published at <strong>WACV 2027</strong>: <a href="https://openaccess.thecvf.com/content/WACV2027/html/Ratnayake_Detecting_Insect_Flight_Trajectories_for_Pollinator_Monitoring_with_Camera_Traps_WACV_2027_paper.html">Detecting Insect Flight Trajectories for Pollinator Monitoring with Camera Traps</a>. <a href="https://github.com/malikaratnayake/TRAIT">Code</a> and <a href="https://doi.org/10.26180/32737458">data</a> released.'
+  - when: "Nov 2026"
+    html: 'Presentation on <strong>AGRICAM</strong> at the Environmental Informatics Hub (EIH) Summer Festival, Monash University.'
+  - when: "Oct 2026"
+    html: 'New <a href="https://arxiv.org/abs/2610.29283">preprint</a>: Computer Vision and Knowledge-Grounded Language Models for Intelligent Beekeeper Assistance.'
+  - when: "Sep 2026"
+    html: 'Paper accepted at <strong>DICTA 2026</strong>: Beyond Accuracy: Robustness and Deployment Trade-offs of Object Detectors for Dense Hive-Frame Comb Analysis.'
+  - when: "Aug 2026"
+    html: '<strong>AGRICAM</strong>, our pollination-monitoring robot, is out as a <a href="https://arxiv.org/abs/2608.29237">preprint</a>.'
+  - when: "Apr 2026"
+    html: '<strong>EcoMotionZip</strong> published in the <a href="https://doi.org/10.1007/s11263-026-02803-5">International Journal of Computer Vision</a>, open access.'
+
+# Shown on the About page ("Funding" and "Awards and recognition"). Newest first.
+funding:
+  - { when: "2026",      html: "<strong>AI-based assessment of anthropogenic impacts on pollination</strong><br>Environmental Informatics Hub Seed Grant, Monash University · Primary Chief Investigator" }
+  - { when: "2024–2027", html: "<strong>MAPIS: a novel camera trap for insect pollinator biodiversity monitoring</strong><br>National Geographic Society · Primary Chief Investigator" }
+  - { when: "2024",      html: "<strong>Automated camera trap for real-time classification of insect pollinators</strong><br>Helmholtz Visiting Researcher Grant (HIDA), Germany · hosted by iDiv and UFZ" }
+  - { when: "2021",      html: "<strong>Digital multi-point honeybee activity monitor</strong><br>AgriFutures Australia · Co-Investigator" }
+
+recognition:
+  - { when: "2024", html: "<strong>National Geographic Explorer</strong><br>National Geographic Society" }
+  - { when: "2021", html: "<strong>Green Talents Award</strong><br>German Federal Ministry of Education and Research" }
+
+contact: "I’m always happy to exchange ideas, explore collaborations or hear about interesting research and engineering challenges. Feel free to get in touch!"
