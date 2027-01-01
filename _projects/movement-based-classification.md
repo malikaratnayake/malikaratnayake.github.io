@@ -49,5 +49,3 @@ The scope is stated plainly in the repository: TRAIT classifies movement in exis
 ## Ongoing: movement-based species classification
 
 This is the next step, and it is still being researched. I am not reporting results, and none should be inferred from the completed work above.
-
-<p class="tbc"><strong>To add when ready to share:</strong> (1) the four species studied; (2) the dataset and how it is labelled; (3) the methods being compared; (4) any preliminary findings you are comfortable stating publicly; (5) the DICTA 2026 paper on object-detector robustness and deployment trade-offs, if you want it linked from a project page (there is currently no project page for it).</p>

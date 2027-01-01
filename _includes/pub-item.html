@@ -12,7 +12,9 @@
   <div class="pub__body">
     <h3 class="pub__title">{% if main %}<a href="{{ main }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
     <p class="pub__authors">{{ pub.authors | replace: site.author_name, bold_name }}</p>
+    {%- if pub.venue %}
     <p class="pub__venue"><em>{{ pub.venue }}</em>{% if pub.details %}, {{ pub.details }}{% endif %}{% if pub.open_access %} <span class="oa">Open access</span>{% endif %}</p>
+    {%- endif %}
     {%- if include.summary and pub.summary %}<p class="pub__summary">{{ pub.summary }}</p>{% endif %}
     <ul class="pub__links">
       {%- if pub.links.doi %}<li><a href="{{ pub.links.doi }}">DOI</a></li>{% endif %}

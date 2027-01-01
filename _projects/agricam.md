@@ -60,5 +60,3 @@ This is a demonstration of capability on one farm over a short period. It shows 
 ## Where to find more
 
 The preprint is listed in the sidebar. Setup and user documentation are in the [AGRICAM_Docs repository](https://github.com/malikaratnayake/AGRICAM_Docs).
-
-<p class="tbc"><strong>To confirm:</strong> (1) role wording; (2) whether to attribute AGRICAM funding to the ARC Linkage Project; (3) peer-review status of the preprint; (4) add a photograph of the track layout or a system diagram if available.</p>

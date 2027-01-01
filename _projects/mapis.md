@@ -29,5 +29,3 @@ MAPIS uses detection to trigger a multi-camera system, so that high-resolution, 
 ## Status and what will be reported
 
 MAPIS is currently in field testing and validation. Its design, evaluation and results will be described here once the work has been published, with a link to any code released alongside the paper.
-
-<p class="tbc"><strong>To confirm / to add:</strong> (1) my specific contributions; (2) camera and compute hardware and trigger design; (3) software stack; (4) field-test setting; (5) the full name behind the acronym; (6) example imagery, if shareable.</p>

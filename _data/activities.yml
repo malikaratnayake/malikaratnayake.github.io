@@ -42,7 +42,6 @@ leadership:
   - "Primary Chief Investigator, MAPIS (National Geographic Society, 2024–2027)."
   - "Lead author and system developer for AGRICAM, EcoMotionZip, Polytrack, HyDaT and TRAIT."
   - text: "Development lead for the DAIMS and MAPIS field platforms."
-    tbc: "Confirm this wording reflects your role."
 
 collaborations:
   - { where: "Germany", who: "German Centre for Integrative Biodiversity Research (iDiv) and Helmholtz Centre for Environmental Research (UFZ)", what: "Automated camera traps for real-time insect pollinator classification (HIDA visit, 2024)" }
@@ -52,15 +51,12 @@ collaborations:
 # --- Placeholders: replace with real entries. ---
 supervision:
   - text: "[Add research students you have supervised or co-supervised: level (PhD / Masters / Honours / intern), topic, years, and your role.]"
-    tbc: "No source available. Please supply details."
 
 teaching:
   - text: "[Add teaching activities: unit code and name, role (lecturer / tutor / guest lecture), institution, years.]"
-    tbc: "No source available. Please supply details."
 
 service:
   - text: "[Add peer review (journals and conferences), programme committees, workshop organisation, outreach roles.]"
-    tbc: "No source available. Please supply details."
 
 # Newest first; the Home page shows the first 5. `image` is optional.
 talks:
@@ -143,4 +139,5 @@ media:
   - { title: "AI can help track insect pollinators: Here’s how it helps farmers", outlet: "The Hindu BusinessLine", kind: "Podcast", url: "https://www.thehindubusinessline.com/multimedia/audio/ai-can-help-track-insect-pollinators-heres-how-it-helps-farmers/article66622025.ece" }
   - { title: "AI and bees: A game-changing solution to better fruit farming", outlet: "2SER Radio", kind: "Radio", url: "https://2ser.com/ai-and-bees-a-game-changing-solution-to-better-fruit-farming/" }
   - { title: "Research utilising artificial intelligence to track insect movements", outlet: "Stock & Land", kind: "Article", url: "https://www.stockandland.com.au/story/8114663/artificial-intelligence-research-helping-with-better-pollination-of-crops/?cs=4598" }
-  - { title: "How AI can be used to track pollinators in strawberry crops", outlet: "Cosmos Magazine", kind: "Article", url: "https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/", tbc: "This link now redirects to a general news page. Replace it with the article’s new URL or remove it." }
+  # Hidden: this link now redirects to a general news page. Restore it with the new URL.
+  # - { title: "How AI can be used to track pollinators in strawberry crops", outlet: "Cosmos Magazine", kind: "Article", url: "https://cosmosmagazine.com/nature/plants/artificial-intelligence-eye-on-pollinators/" }
